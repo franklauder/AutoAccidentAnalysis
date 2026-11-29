@@ -23,7 +23,7 @@ Auto accidents can cause fatalities, property damage, and traffic delays. For ou
 
 Our analysis includes data inspection and cleaning, data exploration, pre-processing, model building, and model evaluation. Because of the length of this analysis, those who wish to go directly to exploratory data analysis, model evaluation, or model visualization, can do so by using the table of contents in the left margin.
 
-Acknowlegements:
+The original US dataset can be found at the link below:
 
 [US Accidents - Kaggle](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents)
 
@@ -9032,6 +9032,8 @@ A Markov chain is an algorithm to simulate a random walk (random steps) and Mont
 
 However, the location and shape of the mountain peak is unknown. The goal of an MCMC algorithm is to efficiently explore the mountain peak and its surroundings. An MCMC algorithm takes random samples from the posterior and generates a series of steps that explores the entire range of the posterior distribution. The rules ensure that the sampler stays near the top of the mountain the entire time. Let’s continue with our mountain example. The “Monte Carlo “part means using randomness.  Instead of trying to calculate the whole mountain at once, our algorithm drops an explorer onto a random spot on the mountain.   The “Markov Chain” part means that each step the explorer takes depends entirely on where they are standing right now.   Let’s say that our explorer is blindfolded and cannot see the whole map at once. The size and direction of each step vary. Meaning The explorer takes a small random step to a neighboring spot. If the step goes up the mountain (toward a better fit for our data), the explorer always takes it. If the step goes down, the explorer might take it occasionally just to make sure they aren’t missing an even bigger peak somewhere else. The probability of going downhill depends on how deep the step down is. Small steps downwards are often taken. If the step downwards is very steep, the explorer usually will not go into that direction and take a new step in another direction. After stumbling around like this for thousands of times (making a chain of footsteps where each step only where they are right now), the total path of places the explorer visited maps out the shape of the mountain.  The explorer naturally spends a lot of time around the highest parts of the mountain and barely anytime at the lowest part. In a MCMC algorithm there may be multiple chains.  Let’s say in our mountain example we drop four explorers at different parts of the mountain.  They each take ten thousand steps.  Though their paths may be different, at the end of their journey they should all arrive at the highest part of the mountain.  This is called convergence. 
 
+The location ad shape of the nountain peak is unkown. 
+
 
 <br>
 
@@ -9151,7 +9153,7 @@ brms_model_2 <- brm(
   warmup = 8000,
   thin = 2,
   family = student(),
-  cores = 40, 
+  cores = 20, 
   seed = 42
 )
 
@@ -9324,6 +9326,8 @@ brms_2_distribution_ess <- summary(brms_model_2)$spec_pars
 
 ```
 
+<br>
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -9335,6 +9339,8 @@ brms_2_distribution_ess <- brms_2_distribution_ess |>
 
 
 ```
+
+<br><br>
 
 ```{r}
 #| eval: false
@@ -9363,6 +9369,8 @@ brms_2_distribution_ess
 
 ```
 
+<br><br>
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -9373,6 +9381,8 @@ brms_2_random_ess <- summary(brms_model_2)$random$GEOID
 
 
 ```
+
+<br>
 
 ```{r}
 #| code-fold: true
@@ -9385,6 +9395,8 @@ brms_2_random_ess <- brms_2_random_ess |>
 
 
 ```
+
+<br><br>
 
 ```{r}
 #| eval: false
@@ -9424,6 +9436,8 @@ brms_model_2_fixed_ess <- summary(brms_model_2)
 
 ```
 
+<br>
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -9434,6 +9448,8 @@ brms_model_2_fixed_ess <- brms_model_2_fixed_ess$fixed
 
 
 ```
+
+<br>
 
 ```{r}
 #| code-fold: true
@@ -9446,6 +9462,9 @@ brms_model_2_fixed_ess <- brms_model_2_fixed_ess |>
 
 
 ```
+
+<br><br>
+
 
 ```{r}
 #| eval: false
@@ -9508,6 +9527,8 @@ brms_2_sigma <- brms_2_sigma |>
 
 ```
 
+<br><br>
+
 ```{r}
 #| eval: false
 #| echo: false
@@ -9526,6 +9547,14 @@ brms_2_sigma  <- readRDS("brms_2_sigma.rds")
 
 
 ```
+
+<br><br>
+
+
+
+
+
+<br><br>
 
 ```{r}
 #| echo: false
@@ -9568,6 +9597,9 @@ fixed_coefficients <- round(fixef(brms_model_2),2)
 
 ```
 
+<br><br>
+
+
 ```{r}
 #| eval: false
 #| echo: false
@@ -9602,7 +9634,7 @@ fixed_coefficients
 
 <br><br>
 
-Intercept (3.76) This is the baseline log accident duration. This approximately translates to an accident duration of 42.95.
+Intercept (3.76) This is the baseline log accident duration. Baseline means the intercept in a our brm model is an estimated population-level effect because it is shared by all observations in our data, and is not specific to any particular subset of observations. The intercept of 3.76 approximately translates to an accident duration of 42.95.
 
 Bayesian estimation does not have p-values to help determine coefficient significance. It does have credible intervals, which is the probability an estimate falls within the interval. Credible intervals that include zero, are not considered significant. The lower bound credible interval is column Q2.5 and the upper bound credible interval is Q97.5. Due to the number of coefficients, we will concentrate on larger estimate vales that are significant.
 
@@ -9665,6 +9697,8 @@ group_level_effects <- round(summary(brms_model_2)$random$GEOID,2)
 
 ```
 
+<br>
+
 
 ```{r}
 #| code-fold: true
@@ -9712,7 +9746,7 @@ group_level_effects
 
 <br><br>
 
-Group level effects (Random effects) are found under Multilevel Hyperparameters from the summary ouyput. Sd(Intercept) = 0.09. After controlling for temperature, Month, day_type, road_category, and hour_day_sections, baseline accident duration still vary by roughly 9.4% based on the specific census tract an accident occurs in.
+Sd(Intercept) = 0.09. After controlling for temperature, Month, day_type, road_category, and hour_day_sections, baseline accident duration still vary by roughly 9% based on the specific census tract an accident occurs in.
 
 <br><br>
 
@@ -9822,7 +9856,7 @@ brms_model_cat_plot_top_100
 
 <br><br>
 
-Interpreting the interval plot: The dots and intervals span roughly from -0.33 up to +0.48 on the log scale. This shows large variation across these 100 census tracts. Some tracts carry a large baseline accident duration reduction (far left), while others carry a large duration increase (far right). The census tracts whose light blue whisker lines do not cross the vertical 0 line (the ones completely to the far left or far right) are statically significant. This means these census tracts a proven to be significant accident duration drivers. Location alone pushes their duration of accidents far above or below the regional average, independent of temperature, Month, day_type, road_category, and hour_day_sections.
+Interpreting the interval plot: The dots and intervals span roughly from -0.33 up to +0.48 on the log scale. This shows large variation across these 100 census tracts. Some tracts carry a large baseline accident duration reduction (far left), while others carry a large duration increase (far right). The census tracts whose light blue whisker lines do not cross the vertical 0 line (the ones completely to the far left or far right) are statically significant. This means these census tracts are proven to be significant accident duration drivers. Location alone pushes their duration of accidents far above or below the regional average, independent of temperature, Month, day_type, road_category, and hour_day_sections.
 
 <br>
 
@@ -9991,7 +10025,7 @@ tract_map_extreme_higher_plt
 
 <br><br>
 
-Our first map includes census tracts that influence accident duration at the higher end. The markers are individual accidents occurring within the extreme census tract. Clicking on a marker will provide the accident ID, road category, and city. There are a few points of interest we’ll examine. First, upper right of the map you’ll find an accident pattern resembling upside down “T”. Hovering over this area you’ll find the census tract GEOID of 25017350109. This census tract is within the town of Andover. Most accidents within this census tract occurred near the junction of I-93 and I-495. Further up and to the right we find another cluster accidents within census tract 25025080100. These accidents occurred on a stretch of I-495 in the town of Merrimac. These areas are of interest as they are not urban centers but are on interstate highways near the New Hampshire border. Inspecting the map, you’ll find extreme census tracts in urban areas such as Boston and Framingham, have accidents occurring on roads and streets. These are just some interesting points where accident duration is at the high end. Viewers are encouraged to inspect more points. Inspecting the map, you’ll notice that there are no extreme census reacts on the high end of accident duration west of I-495.
+Our first map includes census tracts that influence accident duration towards the higher end. The markers are individual accidents occurring within the extreme census tract. Clicking on a marker will provide the accident ID, road category, and city. There are a few points of interest we’ll examine. First, upper right of the map you’ll find an accident pattern resembling upside down “T”. Hovering over this area you’ll find the census tract GEOID of 25009254402. This census tract is within the town of Andover. Most accidents within this census tract occurred near the junction of I-93 and I-495. Further up and to the right we find another cluster accidents within census tract 25025080100. These accidents occurred on a stretch of I-495 in the town of Merrimac. These areas are of interest as they are not urban centers but are on interstate highways near the New Hampshire border. Inspecting the map, you’ll find extreme census tracts in urban areas such as Boston and Framingham, have accidents occurring on roads and streets. These are just some interesting points where accident duration is at the high end. Viewers are encouraged to inspect more points. Inspecting the map, you’ll notice that there are no extreme census tracts on the high end of accident duration west of I-495.
 
 <br><br>
 
@@ -10113,7 +10147,7 @@ tract_map_extreme_lower_plt
 
 On our map of census tracts influencing a large reduction in accident duration, there are three census tracts west of I-495. These are in the cities of Worcester, Fitchburg, and the town of Longmeadow. There are also a greater number of census tract in the Boston metro area.
 
-An interesting area to investigate is the junction of I-93 and I-495, located near the New Hampshire border. Recall from our previous map this area was within census tract 25009254402. On our current map, the junction of I-93 and I-495 fall within census tract 25009254401 which borders census tract 25009254402. Comparing the maps we notice that the pattern of accidents is different.\
+An interesting area to investigate is the junction of I-93 and I-495, located near the New Hampshire border. Recall from our previous map this area was within census tract 25009254402. On our current map, the junction of I-93 and I-495 fall within census tract 25009254401 which borders census tract 25009254402. Comparing the maps we notice that the pattern of accidents is different.
 On our current map viewing census tract 25009254401, most accidents on I-93 are south of I-495 and accidents on I-495 are east of I-93. On our map previous map of census tracts influencing increase in duration, viewing census tract 25009254402, most accidents on I-495 are west of I-93 and most accidents on I-93 are north of I-495. These accidents occurred on the same stretches of I-495 and I-93 yet fall into census tracts that have different impacts on accident duration. Inspecting both maps, you’ll find other areas that have census tracts of different accident duration impacts in close proximity to each other.
 
 <br><br>
@@ -10123,9 +10157,8 @@ On our current map viewing census tract 25009254401, most accidents on I-93 are 
 #| echo: false
 
 
-extreme_tract_df <- ma_accidents_10 |> 
-    filter(GEOID %in% c("25021418004", "25001011802", "25017321500", "25005644200", "25005630202","25017315403", "25021421200","25017373902", "25023520100", "25023507101", "25001010206", "25025140300", "25023502101", "25025051000","25025110105", "25023511702", "25009262100", "25009254402", "25017383600", "25017320102", "25017320105","25021419700","25009254401", "25021419800", "25013802101","25017350105", "25009252101", "25025081001", "25009268200", "25021411200", "25025170301", 
-                                              "25027732500", "25027710200","25017337300", "25017368400", "25005614102", "25027744103", "25017374800", "25017321400", "5017383700", "25027737300","25005631101", "25021403100","25025050901", "25017320106", "25025010802", "25017367200", "25025000806", "25025020305","25023501204", "25017358600", "25025100700", "25025090100", "25021416400"))
+extreme_tract_df_high <- ma_accidents_10 |> 
+    filter(GEOID %in% c("25021418004", "25001011802", "25017321500", "25005644200", "25005630202","25017315403", "25021421200","25017373902", "25023520100", "25023507101", "25001010206", "25025140300", "25023502101", "25025051000","25025110105", "25023511702", "25009262100", "25009254402", "25017383600", "25017320102"))
 
 
 
@@ -10136,11 +10169,73 @@ extreme_tract_df <- ma_accidents_10 |>
 #| eval: false
 #| echo: false
 
+extreme_tract_df_high <- extreme_tract_df_high |> 
+    select(ID, GEOID, City, Street, County, day_type, Month, road_category, hour_day_sections)
 
 
-extreme_tract_df <- extreme_tract_df |> 
-    select(ID, GEOID, City, Street, County, day_type, Month, road_category, hour_day_sections, Description)
 
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_df_high$duration_extreme_effect = "higher"
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(extreme_tract_df_high , "extreme_tract_df_high.rds")
+
+
+```
+
+
+```{r}
+#| echo: false
+
+extreme_tract_df_high  <- readRDS("extreme_tract_df_high.rds")
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_df_low <- ma_accidents_10 |> 
+    filter(GEOID %in% c("25017320105","25021419700","25009254401", "25021419800", "25013802101","25017350105", "25009252101", "25025081001", "25009268200", "25021411200", "25025170301", 
+                                              "25027732500", "25027710200","25017337300", "25017368400", "25005614102", "25027744103", "25017374800", "25017321400", "5017383700", "25027737300","25005631101", "25021403100","25025050901", "25017320106", "25025010802", "25017367200", "25025000806", "25025020305","25023501204", "25017358600", "25025100700", "25025090100", "25021416400"))
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+
+extreme_tract_df_low <- extreme_tract_df_low |> 
+    select(ID, GEOID, City, Street, County, day_type, Month, road_category, hour_day_sections)
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_df_low$duration_extreme_effect = "lower"
 
 
 ```
@@ -10150,7 +10245,7 @@ extreme_tract_df <- extreme_tract_df |>
 #| echo: false
 #| include: false
 
-saveRDS(extreme_tract_df, "extreme_tract_df.rds")
+saveRDS(extreme_tract_df_low, "extreme_tract_df_low.rds")
 
 
 ```
@@ -10159,7 +10254,48 @@ saveRDS(extreme_tract_df, "extreme_tract_df.rds")
 #| echo: false
 
 
-extreme_tract_df <- readRDS("extreme_tract_df.rds")
+extreme_tract_df_low <- readRDS("extreme_tract_df_low.rds")
+
+
+```
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+extreme_tract_df_combined <- rbind(extreme_tract_df_high, extreme_tract_df_low)
+
+
+```
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_df_combined <- extreme_tract_df_combined |> 
+    mutate(ID = as.factor(ID), GEOID = as.factor(GEOID), City = as.factor(City), Street = as.factor(Street), County = as.factor(County), road_category = as.factor(road_category), duration_extreme_effect = as.factor(duration_extreme_effect))
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(extreme_tract_df_combined, "extreme_tract_df_combined.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+extreme_tract_df_combined <- readRDS("extreme_tract_df_combined.rds")
 
 
 ```
@@ -10169,7 +10305,7 @@ extreme_tract_df <- readRDS("extreme_tract_df.rds")
 #| code-summary: "Show Code"
 #| eval: false
 
-colNames <- c("ID", "GEOID", "City", "Street", "County", "Type Day", "Month", "Road Category", "Hour of Day", "Description")
+colNames <- c("ID", "GEOID", "City", "Street", "County", "Type Day", "Month", "Road Category", "Hour of Day", "Tract Duration Effect")
 
 
 
@@ -10181,8 +10317,8 @@ colNames <- c("ID", "GEOID", "City", "Street", "County", "Type Day", "Month", "R
 #| eval: false
 
 
-my.options <- list(autoWidth = TRUE,
-                   scrollx=TRUE,
+my.options <- list(autoWidth = FALSE,
+                   scrollX=TRUE,
                    searching=TRUE,
                    ordering=TRUE,
                    lengthChange=TRUE,
@@ -10191,10 +10327,46 @@ my.options <- list(autoWidth = TRUE,
                    pageLength = 10,                   
                    paging=TRUE,
                    columnDefs = list(list(className = "dt-center", targets = "_all")),
-                   info=TRUE )
+                   info=TRUE),
+                   initComplete = JS(
+                    "function(settings, json) {",
+                    "  this.api().columns.adjust();",
+                    "}"
+                   )
+                   )
 
 
 ```
+
+
+```{r}
+
+
+
+
+my.options <- list(
+  autoWidth    = FALSE,  # Prevents header/body width drift when scrollX = TRUE
+  scrollX      = TRUE,
+  searching    = TRUE,
+  ordering     = TRUE,
+  lengthChange = TRUE,
+  lengthMenu   = c(10, 20, 50, 100),
+  pageLength   = 10,
+  paging       = TRUE,
+  columnDefs   = list(list(className = "dt-center", targets = "_all")),
+  info         = TRUE,
+  # Forces filter boxes, headers, and body cells to snap into alignment on load
+  initComplete = JS(
+    "function(settings, json) {",
+    "  this.api().columns.adjust();",
+    "}"
+  )
+)
+
+
+
+```
+
 
 ```{r}
 #| code-fold: true
@@ -10202,39 +10374,25 @@ my.options <- list(autoWidth = TRUE,
 #| eval: false
 
 
-header.style <- "th { font-family: 'Arial'; font-weight: bold; color: white; background-color: #008080;}"
-
-
-```
-
-```{r}
-#| eval: false
-#| echo: false
-
-
-my.container <- withTags(table(
-    style(type = "text/css", header.style),
-    thead(
-        tr(
-            lapply(colnames, th, style = "text-align: border-right-width: 1px; border-right-style: solid; border-right-color:white; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: white")
-        )
-    )
-))
-
-
-```
-
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
-
-
-dt_extreme <- datatable(extreme_tract_df, options = my.options, class = "cell-border stipe", callback = JS("return table;"),
-                        rownames, colnames = colNames, caption = htmltools::tags$caption(
-                            style = 'caption-side: bottom; text-align: center;',
-                            htmltools::em(('Table: Extreme Census Tracts - Accident Duration')), filter = "top", escape = TRUE, style = "auto", width = '100%', height = '100%', elementId = NULL,
-                            fillContainer = getOption("DT.fillcontainer", NULL), plugins = NULL, editable = FALSE
+dt_extreme <- datatable(
+    extreme_tract_df_combined,
+    options = my.options,
+    class = "cell-border stripe",
+    callback = JS("return table;"),
+    rownames = FALSE,
+    colnames = colNames,
+    filter = "top",
+    escape = TRUE,
+    style = "auto",
+    width = "100%",
+    height = "100%",
+    elementId = NULL,
+    fillContainer = getOption("DT.fillcontainer", NULL),
+    plugins = NULL, 
+    editable = FALSE,
+      caption = tags$caption(
+        style = "caption-side: bottom; text-align: center;",
+        em("Table: Extreme Census Tracts - Accident Duration")  
                         ))
 
 
@@ -10247,7 +10405,7 @@ dt_extreme <- datatable(extreme_tract_df, options = my.options, class = "cell-bo
 
 
 dt_extreme <- formatStyle(dt_extreme, 
-    columns = c('ID', 'GEOID', 'City', 'Street', 'County', 'day_type', 'Month', 'road_category', 'hour_day_sections', 'Description'),
+    columns = c('ID', 'GEOID', 'City', 'Street', 'County', 'day_type', 'Month', 'road_category', 'hour_day_sections', 'duration_extreme_effect'),
     backgroundColor = "#008080",
     borderBottomColor = "#ffffff",
     borderBottomStyle = "solid",
@@ -10265,7 +10423,7 @@ dt_extreme <- formatStyle(dt_extreme,
     paddingLeft = "5.2px",
     paddingRight = "5.2px",
     paddingTop = "2.6px",
-    textAlign = "left",
+    textAlign = "center",
     verticalAlign = "middle")
 
 
