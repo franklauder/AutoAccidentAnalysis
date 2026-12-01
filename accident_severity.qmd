@@ -2320,7 +2320,7 @@ The features No_Exit, Traffic_calming, Give_Way, Railway, Bump, Roundabout, and 
 
 
 ma_accidents_11 <- ma_accidents_10 |> 
-    select(-No_Exit, -Traffic_Calming, -Nautical_Twilight, -Astronomical_Twilight, -Give_Way, -Railway, -Description, -Street, -Bump, -Roundabout, -Turning_Loop)
+    select(-No_Exit, -Traffic_Calming, -Nautical_Twilight, -Astronomical_Twilight, -Give_Way, -Railway, -Description, -Bump, -Roundabout, -Turning_Loop)
 
 
 
@@ -8599,7 +8599,6 @@ lr <- readRDS("lr.rds")
 
 ```
 
-
 ### Model 1 Evaluation
 
 ```{r}
@@ -8733,9 +8732,7 @@ The r-squared and RSE metrics point to a model that has poor accuracy in predict
 
 <br><br>
 
-
 ## Linear Model 2
-
 
 <br><br>
 
@@ -8774,7 +8771,6 @@ lr_2 <- readRDS("lr_2.rds")
 ```
 
 <br><br>
-
 
 ### Model Evaluation
 
@@ -8962,8 +8958,7 @@ Since our linear regression models performed poorly, we'll use bayesian mixeded 
 
 <br>
 
-When building our models, we'll see terms like random effects, fixed effects, prior, and posterior, so before we start, let's review the Bayesian Mixeed Effects theory. 
-
+When building our models, we'll see terms like random effects, fixed effects, prior, and posterior, so before we start, let's review the Bayesian Mixeed Effects theory.
 
 <br><br>
 
@@ -8981,7 +8976,7 @@ Random effects are grouping variables that account for natural variations and no
 
 Bayesian:
 
-Let's review Bayes Theorem. Basically it's  a way to update our beliefs: we start with what we know before, add new evidence, and adjust our expectations.
+Let's review Bayes Theorem. Basically it's a way to update our beliefs: we start with what we know before, add new evidence, and adjust our expectations.
 
 $$
 P(A|B) = [P(B|A) x P(A)] / P(B)
@@ -9015,10 +9010,9 @@ This is total probability of B.
 
 So we could explain this equation as: Updated conclusion = prior assumption times weight of new information divided by how common that information is overall.
 
-We'll now explain how Bayes theorem is used in our analysis. 
+We'll now explain how Bayes theorem is used in our analysis.
 
-
-In Bayesian analysis, each parameter of the model is considered as a random variable, meaning they are not fixed. Probability is explicitly used to model this uncertainty. This differs from the Frequentist approach, which considers parameter values fixed but unknown. The parameters have their own probability distribution, which as mentioned on our Bayes equation review, represent our beliefs about their values before seeing the data. After observing the data, we update these distributions, which get the posterior distribution.  This represents our updated beliefs about the parameters. 
+In Bayesian analysis, each parameter of the model is considered as a random variable, meaning they are not fixed. Probability is explicitly used to model this uncertainty. This differs from the Frequentist approach, which considers parameter values fixed but unknown. The parameters have their own probability distribution, which as mentioned on our Bayes equation review, represent our beliefs about their values before seeing the data. After observing the data, we update these distributions, which get the posterior distribution. This represents our updated beliefs about the parameters.
 
 <br>
 
@@ -9028,17 +9022,15 @@ For our model, the parameters are the coefficient estimates. These include the i
 
 Our brms model will be using Markov chain Monte Carlo (MCMC).
 
-A Markov chain is an algorithm to simulate a random walk (random steps) and Monte Carlo is an algorithm to sample from the parameter space. The parameter space is the complete map of all possible values for parameters our model is trying to estimate. Let’s use a mountain as an example. The posterior distribution of a parameter can be compared to the entire map of mountain. The top of the mountain is where the parameter value is most likely after combining the likelihood of our data with our prior belief. Put another way, the top of the mountain represents the most likely truth about our data.  
+A Markov chain is an algorithm to simulate a random walk (random steps) and Monte Carlo is an algorithm to sample from the parameter space. The parameter space is the complete map of all possible values for parameters our model is trying to estimate. Let’s use a mountain as an example. The posterior distribution of a parameter can be compared to the entire map of mountain. The top of the mountain is where the parameter value is most likely after combining the likelihood of our data with our prior belief. Put another way, the top of the mountain represents the most likely truth about our data.
 
-However, the location and shape of the mountain peak is unknown. The goal of an MCMC algorithm is to efficiently explore the mountain peak and its surroundings. An MCMC algorithm takes random samples from the posterior and generates a series of steps that explores the entire range of the posterior distribution. The rules ensure that the sampler stays near the top of the mountain the entire time. Let’s continue with our mountain example. The “Monte Carlo “part means using randomness.  Instead of trying to calculate the whole mountain at once, our algorithm drops an explorer onto a random spot on the mountain.   The “Markov Chain” part means that each step the explorer takes depends entirely on where they are standing right now.   Let’s say that our explorer is blindfolded and cannot see the whole map at once. The size and direction of each step vary. Meaning The explorer takes a small random step to a neighboring spot. If the step goes up the mountain (toward a better fit for our data), the explorer always takes it. If the step goes down, the explorer might take it occasionally just to make sure they aren’t missing an even bigger peak somewhere else. The probability of going downhill depends on how deep the step down is. Small steps downwards are often taken. If the step downwards is very steep, the explorer usually will not go into that direction and take a new step in another direction. After stumbling around like this for thousands of times (making a chain of footsteps where each step only where they are right now), the total path of places the explorer visited maps out the shape of the mountain.  The explorer naturally spends a lot of time around the highest parts of the mountain and barely anytime at the lowest part. In a MCMC algorithm there may be multiple chains.  Let’s say in our mountain example we drop four explorers at different parts of the mountain.  They each take ten thousand steps.  Though their paths may be different, at the end of their journey they should all arrive at the highest part of the mountain.  This is called convergence. 
+However, the location and shape of the mountain peak is unknown. The goal of an MCMC algorithm is to efficiently explore the mountain peak and its surroundings. An MCMC algorithm takes random samples from the posterior and generates a series of steps that explores the entire range of the posterior distribution. The rules ensure that the sampler stays near the top of the mountain the entire time. Let’s continue with our mountain example. The “Monte Carlo “part means using randomness. Instead of trying to calculate the whole mountain at once, our algorithm drops an explorer onto a random spot on the mountain. The “Markov Chain” part means that each step the explorer takes depends entirely on where they are standing right now. Let’s say that our explorer is blindfolded and cannot see the whole map at once. The size and direction of each step vary. Meaning The explorer takes a small random step to a neighboring spot. If the step goes up the mountain (toward a better fit for our data), the explorer always takes it. If the step goes down, the explorer might take it occasionally just to make sure they aren’t missing an even bigger peak somewhere else. The probability of going downhill depends on how deep the step down is. Small steps downwards are often taken. If the step downwards is very steep, the explorer usually will not go into that direction and take a new step in another direction. After stumbling around like this for thousands of times (making a chain of footsteps where each step only where they are right now), the total path of places the explorer visited maps out the shape of the mountain. The explorer naturally spends a lot of time around the highest parts of the mountain and barely anytime at the lowest part. In a MCMC algorithm there may be multiple chains. Let’s say in our mountain example we drop four explorers at different parts of the mountain. They each take ten thousand steps. Though their paths may be different, at the end of their journey they should all arrive at the highest part of the mountain. This is called convergence.
 
-The location ad shape of the nountain peak is unkown. 
-
+The location ad shape of the nountain peak is unkown.
 
 <br>
 
 It should be noted that we fitted a frequentist mixed effect model(lme4 library) to our data. The model was unable to calculate variances in both fixed and random effects. The data may be too complex for this approach which is why we have chosen the Bayesian method.
-
 
 <br><br>
 
@@ -9046,8 +9038,7 @@ It should be noted that we fitted a frequentist mixed effect model(lme4 library)
 
 <br><br>
 
-The argument chains = 4  in our model is the  markov chain in mcmc.  The argument iter = 12000 are the number of steps each chain will take. ess
-
+The argument chains = 4 in our model is the markov chain in mcmc. The argument iter = 12000 are the number of steps each chain will take. ess
 
 <br><br>
 
@@ -9226,9 +9217,7 @@ Model Convergence
 
 Our parameter estimates are based on a set of samples from the posterior distribution of a parameter. Our parameter estimates will be unreliable if we don’t have enough samples, or if the samples do not represent the population we are trying to understand. This is why we'll check model convergance.
 
-
 <br><br>
-
 
 ```{r}
 #| code-fold: true
@@ -9245,12 +9234,11 @@ rstan::check_divergences(brms_model_2$fit)
 
 Rhat
 
+Rhat tells us whether our chains have converged, and it basically compared how much within-chain variation there is relative to the amount of between-chain overlap. Preferably, we want our chains to overlap almost entirely in the samples that they span since they are supposed to be sampling the same thing. Each chain should converge to the same distribution for each parameter. Going back to our mountain example, we want our four explorers to all end up at the highest part of the mountain.
 
-Rhat tells us whether our chains have converged, and it basically compared how much within-chain variation there is relative to the amount of between-chain overlap.  Preferably, we want our chains to overlap almost entirely in the samples that they span since they are supposed to be sampling the same thing.  Each chain should converge to the same distribution for each parameter.  Going back to our mountain example, we want our four explorers to all end up at the highest part of the mountain. 
+Rhat values near 1 are good, and values higher than around 1.1 are a bad sign.
 
-Rhat values near 1 are good, and values higher than around 1.1 are a bad sign.  
-
-We can check whether a chain has converged by comparing its behavior with other randomly initiated chains.  The R-hat statistic takes the ratio of the average variance of samples within each chain to the variance of the pooled samples across chains.  If all chains converge to a common distribution, these ratios will equal 1.  If the chains have not converged to a common distribution, the R-hat statistic will be greater than 1.
+We can check whether a chain has converged by comparing its behavior with other randomly initiated chains. The R-hat statistic takes the ratio of the average variance of samples within each chain to the variance of the pooled samples across chains. If all chains converge to a common distribution, these ratios will equal 1. If the chains have not converged to a common distribution, the R-hat statistic will be greater than 1.
 
 <br><br>
 
@@ -9285,12 +9273,7 @@ rhat_stat <- readRDS("rhat_stat.rds")
 
 ```
 
-
-
 <br><br>
-
-
-
 
 ```{r}
 #| echo: false
@@ -9302,15 +9285,13 @@ cat("RHAT greater than 1: ", rhat_stat, "\n")
 
 <br><br>
 
-
-The result of ‘false’ informs us that all our models Rhat values are not greater than one, thus all our chains converged. 
+The result of ‘false’ informs us that all our models Rhat values are not greater than one, thus all our chains converged.
 
 <br><br>
 
-
 Effective Sample Size (ESS)
 
-ESS is an estimate of the number of independent samples we have taken from the posterior distribution for each parameter.  Bulk ESS tells us how many samples the sampler took in the thick part of the density, and Tail ESS indicates how much time the sampler spent in the thin part, in the tails part of the distribution.  Preferably, we would like at least several hundred samples for mean estimates, and thousands to be confident in the 95% credible intervals. 
+ESS is an estimate of the number of independent samples we have taken from the posterior distribution for each parameter. Bulk ESS tells us how many samples the sampler took in the thick part of the density, and Tail ESS indicates how much time the sampler spent in the thin part, in the tails part of the distribution. Preferably, we would like at least several hundred samples for mean estimates, and thousands to be confident in the 95% credible intervals.
 
 <br><br>
 
@@ -9425,7 +9406,6 @@ brms_2_random_ess
 
 ```
 
-
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -9465,7 +9445,6 @@ brms_model_2_fixed_ess <- brms_model_2_fixed_ess |>
 
 <br><br>
 
-
 ```{r}
 #| eval: false
 #| echo: false
@@ -9494,10 +9473,9 @@ brms_model_2_fixed_ess
 
 ```
 
-
 <br><br>
 
-Our results show that the Bulk and Tail ESS for all our parameters are in the thousands.  We can be confident in the 95% credible intervals. 
+Our results show that the Bulk and Tail ESS for all our parameters are in the thousands. We can be confident in the 95% credible intervals.
 
 <br><br>
 
@@ -9514,7 +9492,6 @@ brms_2_sigma <- round(summary(brms_model_2)$spec_pars, 2)
 
 
 ```
-
 
 ```{r}
 #| code-fold: true
@@ -9550,10 +9527,6 @@ brms_2_sigma  <- readRDS("brms_2_sigma.rds")
 
 <br><br>
 
-
-
-
-
 <br><br>
 
 ```{r}
@@ -9566,9 +9539,6 @@ brms_2_sigma
 
 ```
 
-
-
-
 <br><br>
 
 Our Bayesian mixed effects model is an improvement from the linear regression model fit earlier. Sigma, our error term, which is similar to RSE from the linear regression model. It is the variation between census tracts versus the residual variation left over among individual accidents. The sigma estimate of 0.45 means after accounting for temperature, Month, day_type, road_category, and hour_day_sections, the models individual accident duration predictions are typically off target by about +/- 45%. This is large error term for a model, though it is a 19% improvement over the linear regression models RSE of 64%.
@@ -9578,8 +9548,6 @@ Our Bayesian mixed effects model is an improvement from the linear regression mo
 ### Model Interpretation
 
 <br><br>
-
-
 
 Fixed Level Effects
 
@@ -9599,7 +9567,6 @@ fixed_coefficients <- round(fixef(brms_model_2),2)
 
 <br><br>
 
-
 ```{r}
 #| eval: false
 #| echo: false
@@ -9618,7 +9585,6 @@ fixed_coefficients <- readRDS("fixed_coefficients.rds")
 
 ```
 
-
 ```{r}
 #| echo: false
 
@@ -9628,9 +9594,6 @@ fixed_coefficients
 
 
 ```
-
-
-
 
 <br><br>
 
@@ -9684,7 +9647,6 @@ Group Level Effects.
 
 <br><br>
 
-
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -9698,7 +9660,6 @@ group_level_effects <- round(summary(brms_model_2)$random$GEOID,2)
 ```
 
 <br>
-
 
 ```{r}
 #| code-fold: true
@@ -9732,8 +9693,6 @@ group_level_effects <- readRDS("group_level_effects.rds")
 
 
 ```
-
-
 
 ```{r}
 #| echo: false
@@ -9947,7 +9906,8 @@ map_population_extreme_tract_high <- ma_census4326 |> leaflet(options = leafletO
     lng = ~LONGITUDE,
     lat = ~LATITUDE,
     popup = ~paste("Accident ID: ", ID,
-                   "<br>Road Category: ", road_category, 
+                   "<br>Road Category: ", road_category,
+                   "<br>Street: ", Street, 
                    "<br>City: ", City)
   )
 
@@ -10061,6 +10021,7 @@ map_population_extreme_tract_lower <- ma_census4326 |> leaflet(options = leaflet
     lat = ~LATITUDE,
     popup = ~paste("Accident ID: ", ID,
                    "<br>Road Category: ", road_category,
+                   "<br>Street: ", Street,
                    "<br>City: ", City)
   )
      
@@ -10147,8 +10108,17 @@ tract_map_extreme_lower_plt
 
 On our map of census tracts influencing a large reduction in accident duration, there are three census tracts west of I-495. These are in the cities of Worcester, Fitchburg, and the town of Longmeadow. There are also a greater number of census tract in the Boston metro area.
 
-An interesting area to investigate is the junction of I-93 and I-495, located near the New Hampshire border. Recall from our previous map this area was within census tract 25009254402. On our current map, the junction of I-93 and I-495 fall within census tract 25009254401 which borders census tract 25009254402. Comparing the maps we notice that the pattern of accidents is different.
-On our current map viewing census tract 25009254401, most accidents on I-93 are south of I-495 and accidents on I-495 are east of I-93. On our map previous map of census tracts influencing increase in duration, viewing census tract 25009254402, most accidents on I-495 are west of I-93 and most accidents on I-93 are north of I-495. These accidents occurred on the same stretches of I-495 and I-93 yet fall into census tracts that have different impacts on accident duration. Inspecting both maps, you’ll find other areas that have census tracts of different accident duration impacts in close proximity to each other.
+An interesting area to investigate is the junction of I-93 and I-495, located near the New Hampshire border. Recall from our previous map this area was within census tract 25009254402. On our current map, the junction of I-93 and I-495 fall within census tract 25009254401 which borders census tract 25009254402. Comparing the maps we notice that the pattern of accidents is different. On our current map viewing census tract 25009254401, most accidents on I-93 are south of I-495 and accidents on I-495 are east of I-93. On our map previous map of census tracts influencing increase in duration, viewing census tract 25009254402, most accidents on I-495 are west of I-93 and most accidents on I-93 are north of I-495. These accidents occurred on the same stretches of I-495 and I-93 yet fall into census tracts that have different impacts on accident duration. Comparing the two maps, it appears that there is an overlap of accidents on part of I-495. Clikcing on individual accidents, you'll notice that accdeints within census tract 25009254402 occured on I-495 north while those accdidents within census tract 25009254401 occured on I-495 south. There is no explaination from our data as to why explain this pattern. Our Bayesian model did have between tract variance of 9% that we cannot explain, thus furthyer investigation would be warrented. There may be data that we so not have access to that may explain this.
+
+Inspecting both maps, you’ll find other areas that have census tracts of different accident duration impacts in close proximity to each other.
+
+To help with investigating the extreme tracts for accident duration, we have created an interactive table. Data can be filtered by using the boxes below that column name.
+
+The table can be accessed at the link below.
+
+<br><br>
+
+[Accident Duration Extreme Tract Table](https://franklauder.github.io/AutoAccidentAnalysis/extreme_tracts_table.html)
 
 <br><br>
 
@@ -10194,7 +10164,6 @@ saveRDS(extreme_tract_df_high , "extreme_tract_df_high.rds")
 
 
 ```
-
 
 ```{r}
 #| echo: false
@@ -10259,7 +10228,6 @@ extreme_tract_df_low <- readRDS("extreme_tract_df_low.rds")
 
 ```
 
-
 ```{r}
 #| eval: false
 #| echo: false
@@ -10268,7 +10236,6 @@ extreme_tract_df_combined <- rbind(extreme_tract_df_high, extreme_tract_df_low)
 
 
 ```
-
 
 ```{r}
 #| eval: false
@@ -10338,7 +10305,6 @@ my.options <- list(autoWidth = FALSE,
 
 ```
 
-
 ```{r}
 
 
@@ -10366,7 +10332,6 @@ my.options <- list(
 
 
 ```
-
 
 ```{r}
 #| code-fold: true
@@ -10448,6 +10413,8 @@ dt_extreme <- readRDS("dt_extreme.rds")
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 dt_extreme
@@ -10456,6 +10423,8 @@ dt_extreme
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 saveWidget(dt_extreme, file="extreme_tracts_table.html", selfcontained = TRUE)
@@ -10586,7 +10555,7 @@ Possion regression models are usefull for modeling count data. For our purposes,
 
 <br>
 
-Our first model we fit was a poisson regression model (not included in our analysis). The poisson model depends strongly on the assumption that the response variable (accident count) a poisson distribution. The mean and variance are equal. This means that as the mean increases, the spread of the distribution (variance) also increases. This did not happen with our poisson model, as the variance in the data appeared to be much higher than the mean. This is called over-dispersion. Model over dispersion is where the variance of the target variable is greater than the mean assumed by the model.
+The first model we fit was a poisson regression model (not included in our analysis). The poisson model depends strongly on the assumption that the response variable (accident count) is a poisson distribution. The mean and variance are equal. This means that as the mean increases, the spread of the distribution (variance) also increases. This did not happen with our poisson model, as the variance in the data appeared to be much higher than the mean. This is called over-dispersion. Model over dispersion is where the variance of the target variable is greater than the mean assumed by the model.
 
 <brt>
 
@@ -10629,6 +10598,7 @@ brms_poisson_2 <- brm(
         prior(exponential(1), class = "sd"),
         prior(gamma(0.01, 0.01), class = "shape")
     ),
+    save_pars = save_pars(all = TRUE),
     chains = 4,
     cores = 12,
     iter = 12000
@@ -10681,6 +10651,8 @@ ppcheck_poi_2
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
  pp_check(brms_poisson_2, type = "stat", stat = function(y) / mean(y))
 
@@ -10974,7 +10946,7 @@ map_sf
 
 <br><br>
 
-From the output of the map_sf dataset, there are NAs in come of the columns. We will filter the map_sf dataset to tinclude only tracts having estimated random effects.
+From the output of the map_sf dataset, there are NAs in some of the columns. We will filter the map_sf dataset to include only tracts having estimated random effects.
 
 <br><br>
 
@@ -11648,6 +11620,7 @@ brms_poisson_3 <- brm(
     cores = 16,
     iter = 10000,
     warmup = 5000,
+    save_pars = save_pars(all = TRUE),
     control = list(
       adapt_delta = 0.98,
       max_treedepth = 12)
@@ -11679,7 +11652,7 @@ brms_poisson_3  <- readRDS("brms_poisson_3.rds")
 
 ```
 
-## Model Interpretation
+## evaluation
 
 <br><br>
 
@@ -11696,6 +11669,9 @@ summary(brms_poisson_3)
 ```
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 brms_pos_3_shape <- round(summary(brms_poisson_3)$spec_pars, 2)
@@ -11704,13 +11680,118 @@ brms_pos_3_shape <- round(summary(brms_poisson_3)$spec_pars, 2)
 
 ```
 
+<br>
+
+
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
+brms_pos_3_shape <- brms_pos_3_shape |> 
+    select(1:4)
+
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(brms_pos_3_shape, "brms_pos_3_shape.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+brms_pos_3_shape  <- readRDS("brms_pos_3_shape.rds")
+
+
+
+```
+
+
+```{r}
+#| echo: false
+
+cat("****** brms_pos_3 Shape ******")
 brms_pos_3_shape
 
 
 ```
+
+<br><br>
+
+
+
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+count_model_compare <- loo_compare(loo(brms_poisson_2, moment_match = TRUE, k=10), loo(brms_poisson_3, moment_match = TRUE, k=10))
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+
+saveRDS(count_model_compare, "count_model_compare.rds")
+
+
+```
+
+
+```{r}
+#| echo: false
+
+
+count_model_compare <- readRDS("count_model_compare.rds")
+
+
+
+```
+
+
+
+```{r}
+#| echo: false
+
+
+count_model_compare
+
+
+```
+
+<br><br>
+
+
+
+
+<br><br>
+
+## Model Interpretation
 
 <br><br>
 
@@ -11783,27 +11864,17 @@ pp_checl(brms_poisson_3)
 
 <br><br>
 
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
 
+<br><br> 
 
-
-loo_compare(loo(brms_poisson_2), loo(brms_poisson_3)
-
-
-
-```
-
-<br><br> <br><br>
-
-\### Model Visualization
+### Model Visualization
 
 <br><br>
 
-Extract ICAR tract random effects <br><br>
+Extract ICAR tract random effects
+
+ <br><br>
 
 ```{r}
 #| code-fold: true
