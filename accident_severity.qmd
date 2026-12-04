@@ -10667,6 +10667,270 @@ ppcheck_poi_2
 
 ### Model Evaluation
 
+<br><br>
+
+Model Convergence
+<br>
+
+We’ll confirm the chains of our model converged. 
+
+<br><br>
+
+```{r}
+
+
+neg_binom_rhat_stat <- any(round(rhat(brms_poisson_2),0) > 1)
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(neg_binom_rhat_stat, "neg_binom_rhat_stat.rds")
+
+```
+
+```{r}
+#| echo: false
+
+neg_binom_rhat_stat <- readRDS("neg_binom_rhat_stat.rds")
+
+
+```
+
+<br><br>
+
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+
+
+cat("**Negative Binomial Model Iterations diverences**", "\n")
+ rstan::check_divergences(brms_poisson_2$fit)
+
+
+```
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+neg_binom__distribution_ess <- summary(brms_poisson_2)$spec_pars
+
+
+```
+
+<br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+neg_binom__distribution_ess <- neg_binom__distribution_ess |> 
+    select(6:7)
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(neg_binom__distribution_ess, "neg_binom__distribution_ess.rds")
+
+```
+
+```{r}
+#| echo: false
+
+neg_binom__distribution_ess <- readRDS("neg_bimo__distribution_ess.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+cat("** Negative Binomial Model Shape Parameter ESS **", "\n")
+neg_binom__distribution_ess
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+negative_binom__random_ess <- round(summary(brms_poisson_2)$random$GEOID,2)
+
+
+```
+
+
+<br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+negative_binom__random_ess <- negative_binom__random_ess |> 
+    select(6:7)
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(negative_binom__random_ess, "negative_binom__random_ess.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+negative_binom__random_ess <- readRDS("negative_binom__random_ess.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+cat("**Negative Binomial Model Random Hyperparameter ESS**", "\n")
+
+negative_binom__random_ess
+
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+neg_binom_fixed_ess <- summary(brms_poisson_2)
+
+
+```
+
+<br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+neg_binom_fixed_ess <- neg_binom_fixed_ess$fixed
+
+
+
+```
+
+<br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+neg_binom_fixed_ess <- neg_binom_fixed_ess |> 
+    select(6:7)
+
+
+
+```
+
+<br><br>
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(neg_binom_fixed_ess, "neg_binom_fixed_ess.rds")
+
+```
+
+```{r}
+#| echo: false
+
+
+neg_binom_fixed_ess <- readRDS("neg_binom_fixed_ess.rds")
+
+
+```
+
+
+```{r}
+#| echo: false
+
+
+
+cat("** Negative Binomial Model Fixed Coefficients ESS **", "\n")
+neg_binom_fixed_ess
+
+
+
+
+```
+
+
+
+
+<br><br>
+
+
+Results show no parameters have a Rhat greater than one, no iterations diverged, and all parameters Bulk ESS and Tail ESS are in the thousands.  All chains from our model converged. 
+
+<br><br>
+
+Model Accuracy
+
+Next, we'll evaluate the model's accuracy using the Shape estimate.  This is different from the Sigma estimate used for our Bayesian regression model.  Sigma directly measures the standard deviation. A Larger Sigma means more spread (more noise).
+Thus, when evaluating Sigma, a larger Sigma means a wider error for predictions and conversely, smaller Sigma means less spread better model predictions is.  The Shape estimate is the inverse of Sigma. A larger Shape estimate means less overdispersion (tighter counts around the expected mean). A smaller Shape estimate (0.5 or 1.0) indicates heavy overdispersion and extreme count spikes
+
+
+
+<br><br>
+
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -10718,14 +10982,28 @@ pos_shape_estimate <- readRDS("pos_shape_estimate.rds")
 #| echo: false
 
 
-cat("Model Shape Estimate: ", pos_shape_estimate, "\n")
+cat("Negative Binomial Model Shape Estimate: ", pos_shape_estimate, "\n")
 
 
 ```
 
 <br><br>
 
-We'r going to test our model for spatial autocorrelation across tracts using Moran's I.
+
+The Shape estimate for our Negative Binomial model is 15.84 which indicates small to moderate residual overdispersion. 
+
+
+
+<br><br>
+
+Spatial Autocorrelation
+
+
+Spatial autocorrelation is the tendency for nearby places to have similar values, for example neighboring areas with similar accident durations or accident counts.  Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. We’ll use Moran’s I test to calculate this.  Before we can calculate Moran’s, preparation steps must be completed.
+
+
+
+
 
 <br><br>
 
@@ -10808,6 +11086,8 @@ head(tract_ranef)
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 high_risk_tracts <- tract_ranef |> 
@@ -10819,7 +11099,7 @@ high_risk_tracts <- tract_ranef |>
 
 <br><br>
 
-We'll crerate a boundaries dataset by extracting GEOID, census_tract, and geometry from our census tract dastaset.
+Now We'll create a boundaries dataset by extracting GEOID, census_tract, and geometry from our census tract dastaset.
 
 <br><br>
 
@@ -10855,7 +11135,7 @@ boundaries <- readRDS("boundaries.rds")
 
 <br><br>
 
-The st_make_valid function from the sf library is used to impose topological validity on our boundaries dataset.
+The st_make_valid function from the sf library is used to impose topological validity on our boundaries dataset. Topological validity is a check in spatial data processing that verifies whether spatial relationships between points, lines, and polygons follow defined rules. It checks how features connect, touch, overlap, or align with one another. An example would be checking whether two individually valid polygons overlap when they shouldn’t. 
 
 <br><br>
 
@@ -10999,6 +11279,8 @@ map_analysis
 
 <br><br>
 
+Now we need to determine which polygons are near using an adjacenency list. An adjacency list is a list of spatial relationships where two or more spatial entities, such as a polygon, share a common boundary, edge, or immediately contiguous without overlapping.
+
 We'll use the poly2nb function from the spdep library to build a adjacency list. This function takes the boundary points making up the polygon boundaries in the object passed as an sf object (map_analysis) with POLYGON or MULTIPOLYGON (MULTIPLOYGON in our case). For each observation, the function checks whether at least one (queen = TRUE), or at least two (rook, queen = FALSE) are wihinin distnace of each other. We're usiong Queen contiguity (sharing at least one border or corner point).
 
 <br><br>
@@ -11052,9 +11334,9 @@ neighbors
 
 <br><br>
 
-From the output, there is one region with no links. This means we have observations with no neighbors. To handle these islands/isolated tracts (tracts with 0 neighbors) we will use the nb2listw function from the spdep library.
+From the output, there is one region with no links. This means we have observations with no neighbors. To handle these islands/isolated tracts (tracts with 0 neighbors) we will use the nb2listw function from the spdep library. Ther nb2listw function will create a ‘listw’ type spatial weights object.
 
-Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors.\
+Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors.
 <br><br>
 
 ```{r}
@@ -11108,7 +11390,7 @@ We can now calculate the Moran's I test. moran.test is from the spdep library.
 
 Moran's I evaluates whether high-risk tracts neighbor other high-risk tracts more often than expected by chance:
 
-I \> 0 with p \< 0.05: Significant positiv spatial clustering.
+I > 0 with p < 0.05: Significant positiv spatial clustering.
 
 I approximatley = 0: Independent, random distribution across tracts.
 
