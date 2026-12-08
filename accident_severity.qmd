@@ -9283,6 +9283,86 @@ cat("RHAT greater than 1: ", rhat_stat, "\n")
 
 ```
 
+
+```{r}
+
+
+
+tract_ranef_r <- ranef(brms_model_2)$GEOID[, , "Intercept"] |> 
+    as.data.frame() |> 
+    rownames_to_column(var = "GEOID") |> 
+    rename(
+        ranef_log = Estimate,
+        se_log = Est.Error,
+        lower_95 = Q2.5,
+        upper_95 = Q97.5
+    ) |> 
+    mutate(
+        rate_ratio = exp(ranef_log),
+        rate_ratio_lower = exp(lower_95),
+        rate_ratio_upper = exp(upper_95)
+    )   
+
+
+
+
+```
+
+
+```{r}
+
+
+map_sf_r <- boundaries_clean |> 
+    left_join(tract_ranef_r, by = "GEOID")
+
+
+
+```
+
+```{r}
+
+
+map_analysis_r <- map_sf_r |> 
+    filter(!is.na(ranef_log))
+
+
+
+```
+
+
+```{r}
+
+
+neighbors_r <- poly2nb(map_analysis_r, queen = TRUE)
+
+
+
+```
+
+
+```{r}
+
+
+weights_list_r <- nb2listw(neighbors_r, style = "W", zero.policy = TRUE)
+
+
+
+```
+
+```{r}
+
+
+
+moran_analytical_r <- moran.test(
+    map_analysis_r$ranef_log,
+    weights_list_r,
+    zero.policy = TRUE
+)
+
+
+
+```
+
 <br><br>
 
 The result of ‘false’ informs us that all our models Rhat values are not greater than one, thus all our chains converged.
@@ -10629,6 +10709,24 @@ brms_poisson_2 <- readRDS("brms_poisson_2.rds")
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(brms_poisson_2, "neg_binmom_model.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+neg_binom_model <- readRDS("neg_binmom_model.rds")
+
+
+```
+
+```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 
@@ -10665,14 +10763,13 @@ ppcheck_poi_2
 
 <br><br> <br><br>
 
-### Model Evaluation
+### **Model Evaluation**
 
 <br><br>
 
-Model Convergence
-<br>
+*Model Convergence* <br>
 
-We’ll confirm the chains of our model converged. 
+We’ll confirm the chains of our model converged.
 
 <br><br>
 
@@ -10702,8 +10799,6 @@ neg_binom_rhat_stat <- readRDS("neg_binom_rhat_stat.rds")
 ```
 
 <br><br>
-
-
 
 ```{r}
 #| code-fold: true
@@ -10744,7 +10839,6 @@ neg_binom__distribution_ess <- neg_binom__distribution_ess |>
 
 <br><br>
 
-
 ```{r}
 #| eval: false
 #| echo: false
@@ -10773,7 +10867,6 @@ neg_binom__distribution_ess
 
 <br><br>
 
-
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -10785,9 +10878,7 @@ negative_binom__random_ess <- round(summary(brms_poisson_2)$random$GEOID,2)
 
 ```
 
-
 <br>
-
 
 ```{r}
 #| code-fold: true
@@ -10802,7 +10893,6 @@ negative_binom__random_ess <- negative_binom__random_ess |>
 ```
 
 <br><br>
-
 
 ```{r}
 #| eval: false
@@ -10836,7 +10926,6 @@ negative_binom__random_ess
 
 <br><br>
 
-
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -10849,7 +10938,6 @@ neg_binom_fixed_ess <- summary(brms_poisson_2)
 ```
 
 <br>
-
 
 ```{r}
 #| code-fold: true
@@ -10897,7 +10985,6 @@ neg_binom_fixed_ess <- readRDS("neg_binom_fixed_ess.rds")
 
 ```
 
-
 ```{r}
 #| echo: false
 
@@ -10911,25 +10998,17 @@ neg_binom_fixed_ess
 
 ```
 
+<br><br>
 
-
+Results show no parameters have a Rhat greater than one, no iterations diverged, and all parameters Bulk ESS and Tail ESS are in the thousands. All chains from our model converged.
 
 <br><br>
 
+*Model Accuracy*
 
-Results show no parameters have a Rhat greater than one, no iterations diverged, and all parameters Bulk ESS and Tail ESS are in the thousands.  All chains from our model converged. 
-
-<br><br>
-
-Model Accuracy
-
-Next, we'll evaluate the model's accuracy using the Shape estimate.  This is different from the Sigma estimate used for our Bayesian regression model.  Sigma directly measures the standard deviation. A Larger Sigma means more spread (more noise).
-Thus, when evaluating Sigma, a larger Sigma means a wider error for predictions and conversely, smaller Sigma means less spread better model predictions is.  The Shape estimate is the inverse of Sigma. A larger Shape estimate means less overdispersion (tighter counts around the expected mean). A smaller Shape estimate (0.5 or 1.0) indicates heavy overdispersion and extreme count spikes
-
-
+Next, we'll evaluate the model's accuracy using the Shape estimate. This is different from the Sigma estimate used for our Bayesian regression model. Sigma directly measures the standard deviation. A Larger Sigma means more spread (more noise). Thus, when evaluating Sigma, a larger Sigma means a wider error for predictions and conversely, smaller Sigma means less spread better model predictions is. The Shape estimate is the inverse of Sigma. A larger Shape estimate means less overdispersion (tighter counts around the expected mean). A smaller Shape estimate (0.5 or 1.0) indicates heavy overdispersion and extreme count spikes
 
 <br><br>
-
 
 ```{r}
 #| code-fold: true
@@ -10989,21 +11068,17 @@ cat("Negative Binomial Model Shape Estimate: ", pos_shape_estimate, "\n")
 
 <br><br>
 
-
-The Shape estimate for our Negative Binomial model is 15.84 which indicates small to moderate residual overdispersion. 
-
-
+The Shape estimate for our Negative Binomial model is 15.84 which indicates small to moderate residual overdispersion.
 
 <br><br>
 
-Spatial Autocorrelation
+*Spatial Autocorrelation*
 
+Spatial autocorrelation is the tendency for nearby locations to have similar values, for example neighboring areas with similar accident durations or accident counts. Traditional statistical methods assume observations are independent.  Spatial data often vilolates this assumption because nearby locations tend to influence one another. For our analysis, we are checking for spatial autocorrelation between census tracts i.e do census tracts have similiar accident counts. If there is spatial autocorrelation, census tracts of a similiar size would be spatially clustered. Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. 
 
-Spatial autocorrelation is the tendency for nearby places to have similar values, for example neighboring areas with similar accident durations or accident counts.  Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. We’ll use Moran’s I test to calculate this.  Before we can calculate Moran’s, preparation steps must be completed.
+We’ll use Moran’s I test to calculate if there is autocorrelation and how strong it is. 
 
-
-
-
+Before we can calculate Moran’s, preparation steps must be completed.
 
 <br><br>
 
@@ -11325,19 +11400,20 @@ neighbors <- readRDS("neighbors.rds")
 #| code-summary: "Show Code"
 
 
+cat("***neighbors Summary***", "\n")
 
-
-neighbors
+summary(neighbors)
 
 
 ```
 
 <br><br>
 
-From the output, there is one region with no links. This means we have observations with no neighbors. To handle these islands/isolated tracts (tracts with 0 neighbors) we will use the nb2listw function from the spdep library. Ther nb2listw function will create a ‘listw’ type spatial weights object.
+From the summary tells us somethiong about the neighborhhod. The average number of neighbors (adjacent polygons) is 5.6. we can say that on average, census tracts have 5.6 meighbors. There is one link (census tract) with no neighbors. Under 'Link number distribution' we get detatiled breakdown of connected neighbors.  There are 13 least connected regions (only one neighbor). There are 338 regions that have 6 connected neighbors.  The most connected region has 17 neigbors.  
 
-Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors.
-<br><br>
+Becasue there is one census tract with zero neighbors, we will handle this island/isolated tract by using the nb2listw function from the spdep library. Ther nb2listw function will create a ‘listw’ type spatial weights object.
+
+Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors. <br><br>
 
 ```{r}
 #| code-fold: true
@@ -11386,15 +11462,36 @@ weights_list
 
 <br><br>
 
-We can now calculate the Moran's I test. moran.test is from the spdep library.
+We can now calculate the Moran's I test. 
 
-Moran's I evaluates whether high-risk tracts neighbor other high-risk tracts more often than expected by chance:
+Moran's I is a way to measure spatial autocorrelation.  It's a way to quantify how closely values are clustered together. 
 
-I > 0 with p < 0.05: Significant positiv spatial clustering.
+The value for Moran's I can range from -1 to 1 where:
 
-I approximatley = 0: Independent, random distribution across tracts.
+-1: The variable of interest is perfectly disbursed.
+0: The variable of interest is randomly dispersed. 
+1: The variable of interest is perfectly clustered together. 
 
-I \< 0: Dispersion/checkerboard pattern.
+A p-value is also computed.  This can be used to determine whether the data is randomly dispersed or not. 
+
+Moran’s Test used the following null and alternative hypotheses:
+
+Null Hypotheses: The data is randomly dispersed.
+Alternative Hypotheses: The data is not randomly dispersed, i.e. it is clustered in noticeable patterns. 
+
+If the p-value is less than 0.05, then we can reject the null hypotheses and conclude that the data is spatially clustered together in such a way that it is unlikely to have occurred by chance. 
+ 
+For our analysis, if the p-value is significant (less than 0.05) than we would evaluate Moran’s I test as follows: 
+
+I > 0: Census tracts are perfectly clustered. Think of a map where each square in the map represents a census tract.  Half the squares are shaded. These would denote perfectly clustered census tracts. 
+
+I approximately = 0: Independent, random distribution across tracts. Using the example of a map with squares, the shaded squares would be in random clusters in random areas. 
+
+I < 0: Census tracts are perfectly dispersed. Think of our map of squares as a checkerboard pattern.
+
+
+
+We'll use the moran.test from the spdep library.
 
 ```{r}
 #| code-fold: true
@@ -11460,6 +11557,14 @@ Because the p-value is less than 0.05 and I is greater than 0: This means there 
 <br><br> <br><br>
 
 The Moran's I test detected residual spatial clustering in our first Bayesian mixed effects poisson model. As such, to account for this spatial neighbor structure, we will build a spatial conditional autoregressive (CAR) for our next bayesian mixed effect model.
+
+A CAR model predicts values on a map by assuming that nearby areas look like their neighbors. In regular statistics, like we discussed earlier, models assume every data point is completely independent.  On a map, that isn’t true.  What happens in one census tract is usually tied to what happens right next door.  
+Breaking down CAR:
+Autoregressive: A locations value is predicted using values from the same dataset.
+Conditional: The model predicts the value of a sing area given (conditioned on) the values of its immediate neighbors.
+
+Instead of trying to calculate how every single place on a map affects every other place all at once, a CAR model zooms in on local neighborhoods.  So, to estimate a value for census tract A, it looks at the average of the census tracts touching census tract A’s borders. 
+
 
 A CAR mnodel decomposes tract-level variation into two components:
 
@@ -11876,7 +11981,7 @@ Now that our data is prepared, we can fit the CAR model.
 
 <br><br>
 
-For our brm formula, within the car function we have the argument type = "icar". This stands for "Intrinsic CAR". It automatically enforces the sem-to-zero contraint. Our random effect is gr = GEOID within the car function.
+For our brm formula, within the car function we have the argument type = "icar". This stands for "Intrinsic CAR". It automatically enforces the sum-to-zero contraint. Our random effect is gr = GEOID within the car function.
 
 For control, adapt_delta = 0.98 forces the brm model to take smaller steps, preventing chains from getting stuck along ridges in the spatial posterior geometry.
 
@@ -11934,6 +12039,25 @@ brms_poisson_3  <- readRDS("brms_poisson_3.rds")
 
 ```
 
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(brms_poisson_3, "icar_model.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+icar_model <- readRDS("icar_model.rds")
+
+
+```
+
 ## evaluation
 
 <br><br>
@@ -11964,7 +12088,6 @@ brms_pos_3_shape <- round(summary(brms_poisson_3)$spec_pars, 2)
 
 <br>
 
-
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -11979,7 +12102,6 @@ brms_pos_3_shape <- brms_pos_3_shape |>
 ```
 
 <br><br>
-
 
 ```{r}
 #| eval: false
@@ -12001,7 +12123,6 @@ brms_pos_3_shape  <- readRDS("brms_pos_3_shape.rds")
 
 ```
 
-
 ```{r}
 #| echo: false
 
@@ -12013,11 +12134,7 @@ brms_pos_3_shape
 
 <br><br>
 
-
-
-
 <br><br>
-
 
 ```{r}
 #| code-fold: true
@@ -12025,13 +12142,12 @@ brms_pos_3_shape
 #| eval: false
 
 
-count_model_compare <- loo_compare(loo(brms_poisson_2, moment_match = TRUE, k=10), loo(brms_poisson_3, moment_match = TRUE, k=10))
+count_model_compare <- loo_compare(loo(brms_poisson_3, moment_match = TRUE, k=10), loo(brms_poisson_2, moment_match = TRUE, k=10))
 
 
 ```
 
 <br><br>
-
 
 ```{r}
 #| eval: false
@@ -12044,7 +12160,6 @@ saveRDS(count_model_compare, "count_model_compare.rds")
 
 ```
 
-
 ```{r}
 #| echo: false
 
@@ -12055,12 +12170,10 @@ count_model_compare <- readRDS("count_model_compare.rds")
 
 ```
 
-
-
 ```{r}
 #| echo: false
 
-
+cat("**Leave One Out Model Comparison****", "\n")
 count_model_compare
 
 
@@ -12068,8 +12181,9 @@ count_model_compare
 
 <br><br>
 
+The icar model's shape estimate of 15.87 is only margionally larger than the negative binomial model's 15.84.  
 
-
+The results from our model comparison shows the model on the top row (icar model) as our best-performing reference model by point estimate.  The icar model has a slighlly higher expected Log predictive density (4.2 log-likelhood units better our-of-sample fit across the dataset).  In Bayesian model selection a difference in ELPD is generally considered statiscally meaningful only when the eldp_diff > 2 x se_diff.  Plugging our results into this formula we get 2 x 10 = 20.  Since the elpd_diff is less than 20, we can say our models are statiscally identical. Neither model outperforms the other in predicting held-out observations from the dataset. Recall that the negative binomial model had a Moran's I of 0.35, which means it vilotes spatial independence.  As such, we will choose the ICAR model for our final count model as it captures the true depdendence structure, borrows strnegth across neighboring census tracts, and prevents noisy estimates in low count census tracts. 
 
 <br><br>
 
@@ -12108,15 +12222,34 @@ irr_table_3<- exp(fixef_summary_3[, c("Estimate", "Q2.5", "Q97.5")])
 
 ```
 
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(irr_table_3, "irr_table_3.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+
+irr_table_3 <- readRDS("irr_table_3.rds")
+
+
+```
+
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
+#| echo: false
 
 
 
+cat("***ICAR Model Fixed Coefficients***", "\n")
 round(irr_table_3, 2)
 
 
@@ -12124,11 +12257,18 @@ round(irr_table_3, 2)
 
 <br><br>
 
-day_typeWeekend - IRR = exp(-3.18) = approximatly 0.042. After controlling for residential population and local spatial structure, the per-capita baseline accident rate drops by roughly 96% on weekends relative to weekkdays (1 - .042) x 100
+Because we performed exponentiation on the credible intervals they’re interpreted differently than we have in our previous models.  On the log scale, no effect is 0.0.  Once exponentiated, no effect becomes 1.0.  So, if the lower and upper credible intervals exclude 1, there  is strong posterior evidence of a real multiplicative shift of accident rates.  If the interval includes 1.0, the effect is no different than from the baseline. This is the same as zero appearing in confidence intervals.  From our coefficient table we can exclude temp_z, Month2, Month5, Month6, Month7 and Month8 as all have intervals that include 1.0. 
+<br>
+After controlling for residential population and local spatial effects, the following coefficient estimates are: 
+Month3 (March) – Accident rates drop by 15% relative to the reference month of January. 
+<br>
+Month4 (April) – Accident rates drop by 13% relative to the reference month of January.
+Month9 (September) – Accident rates increase by 15% relative to the reference month of January.
+Month10 (October) – Accident rates increase by 25% relative to the reference month of January.
+Month11 (November) – Accident rates increase by 31% relative to the reference month of January.
+Month12 (December) – Accident rates increase by 18% relative to the reference month of January.
+Day_typeWeekend– Accident rates drop by 96% on weekends relative to weekdays.
 
-Temperature - The credible interval range includes zero and thus Temperature is not signifcant. Temperature does not not exert an independent effect on Month and spatial structure are contolled for.
-
-Month - March (-0.16, IRR approximatly 0.85) and April (-0.13, IRR aprroximatly 0.88) show lower accident rates. Accident rates drop by 15% for March and 12% for April relative to the reference month of January. September (0.14, IRR approximatly 1.15), October (0.22, IRR approximatly 1.25), November (0.27, IRR approximatly 1.31), and December (0.16, IRR approximatly 1.17), show an increase in accident rates. Accident rates increase by 15% for September, 25% for October, 31% for November, and 17% for December realative to the reference month January. The remaining months have credible interval ranges that include zero and thus are not significant.
 
 <br><br>
 
@@ -12146,9 +12286,7 @@ pp_checl(brms_poisson_3)
 
 <br><br>
 
-
-
-<br><br> 
+<br><br>
 
 ### Model Visualization
 
@@ -12156,7 +12294,7 @@ pp_checl(brms_poisson_3)
 
 Extract ICAR tract random effects
 
- <br><br>
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -14408,3 +14546,7 @@ McElreath, R. (2020). *Statistical rethinking: A bayesian course with examples i
 Pebesma, E. J., & Bivand, R. (2023). *Spatial data science: With applications in R*. CRC Press, Taylor & Francis Group.
 
 Walker, K. (2022). *Analyzing US Census Data*. CRC Press.
+
+Read, Q. D. (2025, September 9). A crash course in bayesian mixed models with BRMS (lesson 3). Retrieved December 4, 2026, from Github.io website: https://usda-ree-ars.github.io/SEAStats/brms_crash_course/brms_crash_course_lesson3
+
+Spatial autocorrelation — R Spatial. (n.d.). Retrieved December 4, 2026, from rspatial.org website: https://rspatial.org/raster/analysis/3-spauto.html
