@@ -8601,28 +8601,21 @@ lr <- readRDS("lr.rds")
 
 ### Model 1 Evaluation
 
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
 
-
-
-summary(lr)
-
-
-
-```
 
 <br><br>
 
-The summary of the model outputs the coefficients and metrics of our model. Let's focus on the metrics to evaluate our model.\
+
 <br><br>
 
-First , we'll check the p-value. <br><br>
+First, we'll check the p-value. 
+
+<br><br>
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 lr_pvalue <- lr |> 
     glance() |> 
@@ -8639,12 +8632,51 @@ lr_pvalue <- lr |>
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
-round(lr_pvalue, 4)
+lr_pvalue <- round(lr_pvalue, 2)
 
 
 ```
+
+
+
+<br><br>
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(lr_pvalue, "lr_pvalue.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+lr_pvalue <- readRDS("lr_pvalue.rds")
+
+
+```
+
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+
+
+cat("Linear Regression Model 1 P-value: ",lr_pvalue, "\n")
+
+
+
+```
+
+
+
 
 <br><br>
 
@@ -8656,13 +8688,14 @@ Next, we'll check r-squared.
 
 <br>
 
-R Squared defined as the proportion of the variance in our target variable that is predictable from the predictor variables. A score of 1 means a perfect fit, and a score of 0 means the model is no better than randomness.
+R Squared is defined as the proportion of the variance in our target variable that is predictable from the predictor variables. A score of 1 means a perfect fit, and a score of 0 means the model is no better than randomness.
 
 <br><br>
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
 lr_rsquared <- lr |> 
@@ -8673,14 +8706,46 @@ lr_rsquared <- lr |>
 
 ```
 
-<br><br>
+<br>
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 
 
-round(lr_rsquared, 2)
+lr_rsquared <- round(lr_rsquared, 2)
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(lr_rsquared, "lr_rsquared.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+lr_rsquared <- readRDS("lr_rsquared.rds")
+
+
+```
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+
+
+cat("Linear Regression Model 1 R-squared: ",lr_rsquared, "\n")
 
 
 ```
@@ -8693,13 +8758,14 @@ The r-squared calue of 0.03 is interpreted as 3% of the variance in accident dur
 
 Lastly, we'll check the Residual standard error (RSE).
 
-<br> RSE measures the standard deviation of the residuals. It tells us the typical size of the model’s prediction errors on the log scale. (Remember we log transformed accident_duraction)
+<br> RSE measures the standard deviation of the residuals. It tells us the typical size of the model’s prediction errors on the log scale. (Remember we log transformed accident_duration)
 
 <br><br>
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
 lr_rse <- lr |> 
@@ -8709,20 +8775,50 @@ lr_rse <- lr |>
 
 ```
 
+<br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+ lr_rse <- round(lr_rse, 2)
+
+
+```
+
 <br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(lr_rse, "lr_rse.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+lr_rse <- readRDS("lr_rse.rds")
+
+
+```
+
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 
 
-
- round(lr_rse, 2)
+cat("Linear Regression Model 2 RSE: ",lr_rse, "\n")
 
 
 ```
-
-<br><br>
 
 The RSE of 0.62, translates into 64% standard deviation in error around our predicted values. This means that individual predictions will typically vary by about +/- 64% from actual market prices.
 
@@ -8777,16 +8873,54 @@ lr_2 <- readRDS("lr_2.rds")
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
-summary(lr_2)
+conf_interval_2 <- round(confint(lr_2),2)
 
 ```
 
 <br><br>
 
 ```{r}
+#| eval: false
+#| echo: false
+
+
+
+saveRDS(conf_interval_2, "conf_interval_2.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+conf_interval_2 <- readRDS("conf_interval_2.rds")
+
+
+```
+
+
+```{r}
+
+cat("**Linear Regression Model 2 Confidence Intervals**", "\n")
+conf_interval_2
+
+
+
+```
+
+<br><br>
+
+Using confidence intervals to determine which coeficients are signifcant we can check if the interval range contains zero. An example would be the 95% interval [-0.23,0.01]. Since the interval range contains zero, we can conclude that this coeficient is not significant for our target (accident duration). 
+
+<br><br>
+
+```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
 lr_2_pvalue <- lr_2 |> 
@@ -8799,14 +8933,15 @@ lr_2_pvalue <- lr_2 |>
 
 <br><br>
 
-lr_2 p-value <br><br>
+
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
-round(lr_2_pvalue, 2)
+lr_2_pvalue <- round(lr_2_pvalue, 2)
 
 
 ```
@@ -8814,8 +8949,38 @@ round(lr_2_pvalue, 2)
 <br><br>
 
 ```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(lr_2_pvalue, "lr_2_pvalue.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+lr_2_pvalue <- readRDS("lr_2_pvalue.rds")
+
+
+```
+
+```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+
+
+cat("Linear Regression Model 2 P-value: ",lr_2_pvalue, "\n")
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 lr_2_rsquared <- lr_2 |> 
@@ -8827,16 +8992,48 @@ lr_2_rsquared <- lr_2 |>
 
 <br><br>
 
-lr_2 r-squared
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+lr_2_rsquared <- round(lr_2_rsquared,2)
+
+
+```
+
+
 
 <br><br>
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(lr_2_rsquared, "lr_2_rsquared.rds")
+
+
+```
+
+
+```{r}
+#| echo: false
+
+
+lr_2_rsquared <- readRDS("lr_2_rsquared.rds")
+
+
+```
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 
+cat("Linear Regression Model 2 R-squared: ",lr_2_rsquared, "\n")
 
-round(lr_2_rsquared,2)
 
 
 ```
@@ -8846,6 +9043,7 @@ round(lr_2_rsquared,2)
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -8856,24 +9054,58 @@ lr_2_rse <- lr_2 |>
 
 ```
 
-<br><br>
+<br>
 
-lr_2 RSE <br><br>
+
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
-round(lr_2_rse,2)
+lr_2_rse <- round(lr_2_rse,2)
 
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(lr_2_rse, "lr_2_rse.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+lr_2_rse <- readRDS("lr_2_rse.rds")
 
 
 ```
 
 <br><br>
 
-The lr_2 model metrics are unchanged from the poor performance of the lr model
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+
+
+
+cat("Linear Regression Model 2 RSE: ",lr_2_rse, "\n")
+
+
+```
+
+
+<br><br>
+
+The lr_2 model metrics are unchanged from the poor performance of the first lr model
 
 <br><br>
 
@@ -9284,84 +9516,7 @@ cat("RHAT greater than 1: ", rhat_stat, "\n")
 ```
 
 
-```{r}
 
-
-
-tract_ranef_r <- ranef(brms_model_2)$GEOID[, , "Intercept"] |> 
-    as.data.frame() |> 
-    rownames_to_column(var = "GEOID") |> 
-    rename(
-        ranef_log = Estimate,
-        se_log = Est.Error,
-        lower_95 = Q2.5,
-        upper_95 = Q97.5
-    ) |> 
-    mutate(
-        rate_ratio = exp(ranef_log),
-        rate_ratio_lower = exp(lower_95),
-        rate_ratio_upper = exp(upper_95)
-    )   
-
-
-
-
-```
-
-
-```{r}
-
-
-map_sf_r <- boundaries_clean |> 
-    left_join(tract_ranef_r, by = "GEOID")
-
-
-
-```
-
-```{r}
-
-
-map_analysis_r <- map_sf_r |> 
-    filter(!is.na(ranef_log))
-
-
-
-```
-
-
-```{r}
-
-
-neighbors_r <- poly2nb(map_analysis_r, queen = TRUE)
-
-
-
-```
-
-
-```{r}
-
-
-weights_list_r <- nb2listw(neighbors_r, style = "W", zero.policy = TRUE)
-
-
-
-```
-
-```{r}
-
-
-
-moran_analytical_r <- moran.test(
-    map_analysis_r$ranef_log,
-    weights_list_r,
-    zero.policy = TRUE
-)
-
-
-
-```
 
 <br><br>
 
@@ -9612,7 +9767,7 @@ brms_2_sigma  <- readRDS("brms_2_sigma.rds")
 ```{r}
 #| echo: false
 
-cat("**********Model Sigma**********", "\n")
+cat("**********Negative Binomial Model Sigma**********", "\n")
 
 brms_2_sigma
 
@@ -9622,6 +9777,439 @@ brms_2_sigma
 <br><br>
 
 Our Bayesian mixed effects model is an improvement from the linear regression model fit earlier. Sigma, our error term, which is similar to RSE from the linear regression model. It is the variation between census tracts versus the residual variation left over among individual accidents. The sigma estimate of 0.45 means after accounting for temperature, Month, day_type, road_category, and hour_day_sections, the models individual accident duration predictions are typically off target by about +/- 45%. This is large error term for a model, though it is a 19% improvement over the linear regression models RSE of 64%.
+
+*Spatial Autocorrelation*
+
+Spatial autocorrelation is the tendency for nearby locations to have similar values, for example neighboring areas with similar accident durations or accident counts. Traditional statistical methods assume observations are independent.  Spatial data often vilolates this assumption because nearby locations tend to influence one another. For our analysis, we are checking for spatial autocorrelation between census tracts i.e do census tracts have similiar accident durations. If there is spatial autocorrelation, census tracts of a similiar size would be spatially clustered. Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. 
+
+We’ll use Moran’s I test to calculate if there is autocorrelation and how strong it is. 
+
+Before we can calculate Moran’s, preparation steps must be completed.
+
+
+
+<br><br>
+
+We first are going to extract the random effects (posterior meawn, error, 95% crI) from our negative binomial model.
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+
+tract_ranef_r <- ranef(brms_model_2)$GEOID[, , "Intercept"] |> 
+    as.data.frame() |> 
+    rownames_to_column(var = "GEOID") |> 
+    rename(
+        ranef_log = Estimate,
+        se_log = Est.Error,
+        lower_95 = Q2.5,
+        upper_95 = Q97.5
+    ) |> 
+    mutate(
+        rate_ratio = exp(ranef_log),
+        rate_ratio_lower = exp(lower_95),
+        rate_ratio_upper = exp(upper_95)
+    )   
+
+
+
+
+
+```
+
+<br><br>
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(tract_ranef_r, "tract_ranef_r.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+
+tract_ranef_r <- readRDS("tract_ranef_r.rds")
+
+
+```
+
+
+<br><br>
+
+Now We'll create a boundaries dataset by extracting GEOID, census_tract, and geometry from our census tract dastaset.
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+boundaries = ma_tract_data_6 |> 
+    select(GEOID, census_tract, geometry)
+
+
+```
+
+<br><br>
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(boundaries, "boundaries.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+boundaries <- readRDS("boundaries.rds")
+
+
+```
+
+<br><br>
+
+The st_make_valid function from the sf library is used to impose topological validity on our boundaries dataset. Topological validity is a check in spatial data processing that verifies whether spatial relationships between points, lines, and polygons follow defined rules. It checks how features connect, touch, overlap, or align with one another. An example would be checking whether two individually valid polygons overlap when they shouldn’t. 
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+boundaries_clean <- boundaries %>%
+  mutate(GEOID = as.character(GEOID)) %>%
+  st_make_valid()
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(boundaries_clean, "boundaries_clean.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+boundaries_clean <- readRDS("boundaries_clean.rds")
+
+
+```
+
+
+<br><br>
+
+Joining spatial polygons with random effect rate ratios.
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+map_sf_r <- boundaries_clean |> 
+    left_join(tract_ranef_r, by = "GEOID")
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(map_sf_r, "map_sf_r.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+map_sf_r <- readRDS("map_sf_r.rds")
+
+
+```
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code:"
+
+map_sf_r |> head()
+
+
+```
+
+<br><br>
+
+From the output of the map_sf dataset, there are NAs in some of the columns. We will filter the map_sf dataset to include only tracts having estimated random effects.
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+map_analysis_r <- map_sf_r |> 
+    filter(!is.na(ranef_log))
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(map_analysis_r, "map_analysis_r.rds")
+
+
+```
+
+<br><br>
+
+```{r}
+#| echo: false
+
+map_analysis_r <- readRDS("map_analysis_r.rds")
+
+
+```
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+
+
+map_analysis_r |> head()
+
+```
+
+<br><br>
+
+Now we need to determine which polygons are near using an adjacenency list. An adjacency list is a list of spatial relationships where two or more spatial entities, such as a polygon, share a common boundary, edge, or immediately contiguous without overlapping.
+
+We'll use the poly2nb function from the spdep library to build a adjacency list. This function takes the boundary points making up the polygon boundaries in the object passed as an sf object (map_analysis) with POLYGON or MULTIPOLYGON (MULTIPLOYGON in our case). For each observation, the function checks whether at least one (queen = TRUE), or at least two (rook, queen = FALSE) are wihinin distnace of each other. We're usiong Queen contiguity (sharing at least one border or corner point).
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+
+neighbors_r <- poly2nb(map_analysis_r, queen = TRUE)
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(neighbors_r , "neighbors_r.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+neighbors_r  <- readRDS("neighbors_r.rds")
+
+
+```
+
+<br><br>
+
+
+```{r}
+#| echo: false
+
+
+cat("***neighbors Summary***", "\n")
+summary(neighbors_r)
+
+
+
+```
+
+<br><br>
+
+From the summary tells us something about the neighborhood. The average number of neighbors (adjacent polygons) is 5.6. we can say that on average, census tracts have 5.6 neighbors. There is one link (census tract) with no neighbors. Under 'Link number distribution' we get detailed breakdown of connected neighbors and the count of census tracts for each.  There are 13 least connected regions (only one neighbor).  The most connected region has 17 neighbors. 
+
+<br><br>
+
+Becasue there is one census tract with zero neighbors, we will handle this island/isolated tract by using the nb2listw function from the spdep library. Ther nb2listw function will create a ‘listw’ type spatial weights object.
+
+Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors. 
+
+
+<br><br>
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+weights_list_r <- nb2listw(neighbors_r, style = "W", zero.policy = TRUE)
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(weights_list_r, "weights_list_r.rds")
+
+```
+
+```{r}
+#| echo: false
+
+
+weights_list_r <- readRDS("weights_list_r.rds")
+
+
+```
+
+<br><br>
+
+
+We can now calculate the Moran's I test. 
+
+Moran's I is a way to measure spatial autocorrelation.  It's a way to quantify how closely values are clustered together. 
+
+The value for Moran's I can range from -1 to 1 where:
+
+-1: The variable of interest is perfectly disbursed.
+0: The variable of interest is randomly dispersed. 
+1: The variable of interest is perfectly clustered together. 
+
+A p-value is also computed.  This can be used to determine whether the data is randomly dispersed or not. 
+
+Moran’s Test used the following null and alternative hypotheses:
+
+Null Hypotheses: The data is randomly dispersed.
+Alternative Hypotheses: The data is not randomly dispersed, i.e. it is clustered in noticeable patterns. 
+
+If the p-value is less than 0.05, then we can reject the null hypotheses and conclude that the data is spatially clustered together in such a way that it is unlikely to have occurred by chance. 
+ 
+For our analysis, if the p-value is significant (less than 0.05) than we would evaluate Moran’s I test as follows: 
+
+I > 0: Census tracts are perfectly clustered. Think of a map where each square in the map represents a census tract.  Half the squares are shaded. These would denote perfectly clustered census tracts. 
+
+I approximately = 0: Independent, random distribution across tracts. Using the example of a map with squares, the shaded squares would be in random clusters in random areas. 
+
+I < 0: Census tracts are perfectly dispersed. Think of our map of squares as a checkerboard pattern.
+
+
+<br><br>
+
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+moran_analytical_r <- moran.test(
+    map_analysis_r$ranef_log,
+    weights_list_r,
+    zero.policy = TRUE
+)
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(moran_analytical_r , "moran_analytical_r.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+moran_analytical_r  <- readRDS("moran_analytical_r.rds")
+
+
+
+```
+
+
+<br><br>
+
+```{r}
+#| echo: false
+
+
+cat("-------Analytical Moran's I -------\n")
+print(moran_analytical_r)
+
+
+
+```
+
+<br><br>
+
+The Moran's I is 0.06 which represents a weak spatial autocorrelation.  Only 6% of the residual variance is shared across neigboring census tracts.  Based on this we will not fit a spatial model to handle spatial autocorrelation and stick with our standard mixed effects model. 
+
+
+
+
 
 <br><br>
 
@@ -9640,7 +10228,18 @@ Fixed Level Effects
 
 
 
-fixed_coefficients <- round(fixef(brms_model_2),2)
+fixed_coefficients <- exp(fixef(brms_model_2))
+
+
+```
+
+<br>
+
+
+```{r}
+
+
+fixed_coefficients <- round(fixed_coefficients,2)
 
 
 ```
@@ -9668,7 +10267,7 @@ fixed_coefficients <- readRDS("fixed_coefficients.rds")
 ```{r}
 #| echo: false
 
-cat("********Fixed Coefficients********", "\n")
+cat("**********Bayesian Mixed Effects Model Fixed Coefficients**********", "\n")
 fixed_coefficients
 
 
@@ -9677,49 +10276,66 @@ fixed_coefficients
 
 <br><br>
 
-Intercept (3.76) This is the baseline log accident duration. Baseline means the intercept in a our brm model is an estimated population-level effect because it is shared by all observations in our data, and is not specific to any particular subset of observations. The intercept of 3.76 approximately translates to an accident duration of 42.95.
 
-Bayesian estimation does not have p-values to help determine coefficient significance. It does have credible intervals, which is the probability an estimate falls within the interval. Credible intervals that include zero, are not considered significant. The lower bound credible interval is column Q2.5 and the upper bound credible interval is Q97.5. Due to the number of coefficients, we will concentrate on larger estimate vales that are significant.
 
-Month3 (March): accident duration is 0.04 log units longer than the reference month of January. This translates into a 4.1% increase in accident duration over the month of January.
+The above table displays the fixed coefficient estimates along with their 95% credible intervals.  Since the coefficients are log transformed, we exponentiated them so interpretation will be easier. 
 
-Month5 (May): accident duration is 0.07 log units longer than the reference month of January. This translates into a 7% increase in accident duration over the month of January.
+Before we review our models’ coefficients, we will review what credible intervals are and how they are different from confidence intervals. 
 
-Month6 (June): accident duration is 0.05 log units longer than the reference month of January. This translates into a 5.1% increase in accident duration over the month of January.
+Credible Intervals (Bayesian)
+Bayesian estimation does not have p-values to help determine coefficient significance; this is where credible intervals come in. A credible interval is an interval within which the parameter lies with a certain probability, given the observed data and prior information. For example, a 95% credible interval means that there is a 95% probability that the parameter lies within the interval, according to the posterior distribution. This allows us to provide a direct probability statement about the parameter. 
 
-Month7 (July): accident duration is 0.09 log units longer than the reference month of January. This translates into a 9.4% increase in accident duration over the month of January.
+Confidence Intervals (Frequentist)
+We viewed confidence intervals from our Linear Regression Model 2.  A confidence interval is constructed in such a way that, if we were to repeat the experiment or study many times, 95% of the intervals calculated from these experiments or studies would contain the true parameter. This does not mean that there is a 95% probability that the parameter lies within any given interval.  Instead, it reflects the reliability of the estimation over many repetitions.  A way to look at a confidence interval is that over many studies the parameter is either within the interval, or it is not. 
 
-Month8 (August): accident duration is -0.06 log units shorter than the reference month of January. This translates into a 6% decrease in accident duration over the month of January.
+Because we performed exponentiation on the credible intervals, they’re interpreted differently than we have in our previous models.  On the log scale, no effect is 0.0.  Once exponentiated, no effect becomes 1.0.  So, if the lower and upper credible intervals exclude 1, there is strong posterior evidence of a real multiplicative shift of accident rates.  If the interval includes 1.0, the effect is no different than from the baseline. This is the same as zero appearing in confidence intervals. Our interpretation of will exclude coefficients which have intervals that contain one. 
 
-Month9(September): accident duration is -0.08 log units shorter than the reference month of January. This translates into an 8% decrease in accident duration over the month of January.
 
-DaytypeWeekend: accident duration is 0.26 log units longer that the reference DaytypeWeekday. This translates into a 30% increase in accident duration on weekends over weekdays.
 
-Road_categoryConnector: accident duration is -0.09 log units shorter than the reference road category Avenue. This translates into an 10% decrease in accident duration compared to road type Avenue.
 
-Road_categoryCourt: accident duration is 0.17 log units longer1 than the reference road category Avenue. This translates into a 19% increase in accident duration compared to road type Avenue.
 
-Road_categoryInterstate: accident duration is 0.3 log units longer1 than the reference road category Avenue. This translates into a 3% increase in accident duration compared to road type Avenue.
+Intercept (42.95) Baseline means the intercept in our brm model is an estimated population-level effect because it is shared by all observations in our data and is not specific to any particular subset of observations. Thus, our baseline accident duration is 42.95 minutes.
 
-Road_categoryMAHighway: accident duration is -0.06 log units longer1 than the reference road category Avenue. This translates into a 6% decrease in accident duration compared to road type Avenue.
 
-Road_categorySquare: accident duration is 0.22 log units longer than the reference road category Avenue. This translates into a 24.6% increase in accident duration compared to road type Avenue.
+Month3 (March): The coefficient of 1.04 translates into a 4% increase in accident duration over the reference month of January.
 
-Road_categoryTunnel: accident duration is -0.13 log units shorter than the reference road category Avenue. This translates into a 12.2% decrease in accident duration compared to road type Avenue.
+Month5 (May): The coefficient of 1.07 translates into a 7% increase in accident duration over the reference month of January.
 
-Road_categoryTurnpike: accident duration is 0.05 log units longer1 than the reference road category Avenue. This translates into a 5% increase in accident duration compared to road type Avenue.
+Month6 (June): The coefficient of 1.06 translates into a 6% increase in accident duration over the reference month of January.
 
-Road_categoryUSRoute: accident duration is -0.07 log units longer1 than the reference road category Avenue. This translates into a 7% decrease in accident duration compared to road type Avenue.
+Month7 (July): The coefficient of 1.10 translates into a 10% increase in accident duration over the reference month of January.
 
-hour_day_sectionsEarlyAfternoon: accident duration is 0.12 log units longer than the reference category Dawn. This translates into a 12.75% increase in accident duration compared to the time-of-day Dawn.
+Month8 (August): The coefficient of 0.94 translates into a 6% decrease in accident duration over the reference month of January.
 
-hour_day_sectionsEarlyEvening: accident duration is 0.07 log units longer than the reference category Dawn. This translates into a 7.3% increase in accident duration compared to the time-of-day Dawn.
+Month9(September): The coefficient of 0.93 translates into a 7% decrease in accident duration over the reference month of January.
 
-hour_day_sectionsLateAfternoon: accident duration is 0.11 log units longer than the reference category Dawn. This translates into a 11.6% increase in accident duration compared to the time-of-day Dawn.
+DaytypeWeekend: The coefficient of 1.30 translates into a 30% increase in accident duration on weekends over the reference weekdays.
 
-hour_day_sectionsMiddleofNight: accident duration is 0.18 log units longer than the reference category Dawn. This translates into a 19.7% increase in accident duration compared to the time-of-day Dawn.
+Road_categoryConnector: The coefficient of 0.90 translates into a 10% decrease in accident duration compared to reference road type Avenue.
 
-hour_day_sectionsNight: accident duration is 0.16 log units longer than the reference category Dawn. This translates into a 17.4% increase in accident duration compared to the time-of-day Dawn.
+Road_categoryCourt: The coefficient of 1.19 translates into a 19% increase in accident duration compared to the reference road type Avenue.
+
+Road_categoryInterstate: The coefficient of 1.03 translates into a 3% increase in accident duration compared to the reference road type Avenue.
+
+Road_categoryMAHighway: The coefficient of 0.94 translates into a 6% decrease in accident duration compared to reference road type Avenue.
+
+Road_categorySquare: The coefficient of 1.24 translates into a 24% increase in accident duration compared to reference road type Avenue.
+
+Road_categoryTunnel: The coefficient of 0.88 translates into a 12% decrease in accident duration compared to the reference road type Avenue.
+
+
+Road_categoryUSRoute: The coefficient of 0.93 translates into a 7% decrease in accident duration compared to the reference road type Avenue.
+
+hour_day_sectionsEarlyAfternoon: The coefficient of 1.13 translates into a 13% increase in accident duration compared to the reference time-of-day Dawn.
+
+hour_day_sectionsEvening: The coefficient of 1.07 translates into a 7% increase in accident duration compared to the reference time-of-day Dawn.
+
+hour_day_sectionsLateAfternoon: The coefficient of 1.12 translates into a 12% increase in accident duration compared to the reference time-of-day Dawn.
+
+hour_day_sectionsMiddleofNight: The coefficient of 1.19 translates into a 19% increase in accident duration compared to the reference time-of-day Dawn.
+
+hour_day_sectionsNight: The coefficient of 1.18 translates into a 18% increase in accident duration compared to the reference time-of-day Dawn.
+
 
 <br><br>
 
@@ -11074,7 +11690,7 @@ The Shape estimate for our Negative Binomial model is 15.84 which indicates smal
 
 *Spatial Autocorrelation*
 
-Spatial autocorrelation is the tendency for nearby locations to have similar values, for example neighboring areas with similar accident durations or accident counts. Traditional statistical methods assume observations are independent.  Spatial data often vilolates this assumption because nearby locations tend to influence one another. For our analysis, we are checking for spatial autocorrelation between census tracts i.e do census tracts have similiar accident counts. If there is spatial autocorrelation, census tracts of a similiar size would be spatially clustered. Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. 
+Spatial autocorrelation is the tendency for nearby locations to have similar values, for example neighboring areas with similar accident durations or accident counts. Traditional statistical methods assume observations are independent.  Spatial data often vilolates this assumption because nearby locations tend to influence one another. For our analysis, we are checking for spatial autocorrelation between census tracts i.e do census tracts have similiar accident durations. If there is spatial autocorrelation, census tracts of a similiar size would be spatially clustered. Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. 
 
 We’ll use Moran’s I test to calculate if there is autocorrelation and how strong it is. 
 
@@ -11172,80 +11788,7 @@ high_risk_tracts <- tract_ranef |>
 
 ```
 
-<br><br>
 
-Now We'll create a boundaries dataset by extracting GEOID, census_tract, and geometry from our census tract dastaset.
-
-<br><br>
-
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
-
-
-boundaries = ma_tract_data_6 |> 
-    select(GEOID, census_tract, geometry)
-
-```
-
-<br><br>
-
-```{r}
-#| echo: false
-#| include: false
-#| eval: false
-
-saveRDS(boundaries, "boundaries.rds")
-
-```
-
-```{r}
-#| echo: false
-
-boundaries <- readRDS("boundaries.rds")
-
-
-```
-
-<br><br>
-
-The st_make_valid function from the sf library is used to impose topological validity on our boundaries dataset. Topological validity is a check in spatial data processing that verifies whether spatial relationships between points, lines, and polygons follow defined rules. It checks how features connect, touch, overlap, or align with one another. An example would be checking whether two individually valid polygons overlap when they shouldn’t. 
-
-<br><br>
-
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
-
-
-boundaries_clean <- boundaries %>%
-  mutate(GEOID = as.character(GEOID)) %>%
-  st_make_valid()
-
-```
-
-<br><br>
-
-```{r}
-#| echo: false
-#| include: false
-#| eval: false
-
-
-saveRDS(boundaries_clean, "boundaries_clean.rds")
-
-```
-
-```{r}
-#| echo: false
-
-
-boundaries_clean <- readRDS("boundaries_clean.rds")
-
-
-```
 
 Joining spatial polygons with random effect rate ratios.
 
