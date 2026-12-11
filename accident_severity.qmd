@@ -27,9 +27,7 @@ The original US dataset can be found at the link below:
 
 [US Accidents - Kaggle](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents)
 
-[@moosavi2019a]
 
-[@moosavi2019b]
 
 <br><br>
 
@@ -51,7 +49,7 @@ The original US dataset can be found at the link below:
 
 library(dplyr)
 library(ggplot2)
-#library(plotly)
+library(plotly)
 library(RColorBrewer)
 library(forcats)
 library(tidycensus)
@@ -85,20 +83,16 @@ library(tidybayes)
 library(marginaleffects)
 library(collapse)
 library(ggfortify)
-library(bayesplot)
 library(tidyr)
 library(tibble)
 library(spdep)
 library(posterior)
 library(readr)
-library(plotly)
 library(scoringRules)
 library(DescTools)
 library(gridExtra)
 library(patchwork)
-library(gt)
-
-library(DT)
+library(data.table)
 
 
 
@@ -290,7 +284,7 @@ class(MA_accidents$Severity)
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -305,7 +299,7 @@ MA_accidents_2 <- MA_accidents |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -341,7 +335,7 @@ MA_accidents_2 <- MA_accidents_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -575,7 +569,7 @@ ma_accidents_16_21_2 <- ma_accidents_16_21 |>
     mutate(End_Time = ymd_hms(End_Time))
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -637,7 +631,7 @@ ma_accidents_16_21_2 <- ma_accidents_16_21_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -672,7 +666,7 @@ ma_accidents_16_21_2$LONGITUDE <- ma_accidents_16_21_2$Start_Lng
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -731,7 +725,9 @@ ma_accidents_16_21_2 |> select(accident_duration) |>  head()
 
 ```
 
-<br><br> Accident duration is now in minutes.
+<br><br> 
+
+Accident duration is now in minutes.
 
 <br><br>
 
@@ -1160,6 +1156,9 @@ ma_accidents_16_21_3 |>
 
 ```
 
+
+<br><br>
+
 There are missing values for the newly createded GEOID alng with Wind_Speed, and Temperaature.
 
 First, we'll drop the five mssing values (NAs) from GEOID.
@@ -1353,7 +1352,7 @@ ma_accidents_8 <- ma_accidents_8 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -1437,7 +1436,7 @@ ma_accidents_8 |> select(accident_duration, Severity, Start_Time,End_Time, City,
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -1547,7 +1546,7 @@ ma_accidents_9 <- ma_accidents_9 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1564,7 +1563,7 @@ ma_accidents_9 <- ma_accidents_9 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1580,7 +1579,7 @@ ma_accidents_9 <- ma_accidents_9 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1823,7 +1822,7 @@ ma_accidents_9 |> select(Weather_Condition, City) |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1840,7 +1839,7 @@ ma_accidents_10 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1855,7 +1854,7 @@ ma_accidents_10$Weather_Condition[trimws(ma_accidents_10$Weather_Condition) == "
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1871,7 +1870,7 @@ ma_accidents_10 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1928,7 +1927,7 @@ ma_accidents_10 <- ma_accidents_10|>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -1964,7 +1963,7 @@ ma_accidents_10 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -2716,7 +2715,7 @@ ma_county_urban_2 <- ma_county_urban_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2800,7 +2799,7 @@ ma_county_urban_3 <- ma_county_urban_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -3157,7 +3156,7 @@ ma_tract_geometry <- readRDS("ma_tract_geometry.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -3173,7 +3172,7 @@ ma_tract_cls <- ma_tract_geometry |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -3232,11 +3231,11 @@ ma_tract_data_2 <- ma_tract_data |>
 
 ```
 
-<br><br>
+<br>
 
 Remove State
 
-<br><br>
+<br>
 
 ```{r}
 #| code-fold: true
@@ -3271,7 +3270,7 @@ ma_tract_data_2  <- readRDS("ma_tract_data_2.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -3340,7 +3339,7 @@ ma_tract_data_4 <- ma_tract_data_3 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -3360,7 +3359,7 @@ ma_tract_data_4 |>
 
 ### Missing Values
 
-<br><br> <br><br>
+<br><br> 
 
 ```{r}
 #| code-fold: true
@@ -4292,7 +4291,7 @@ road_cat_summary <- readRDS("road_cat_summary.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -4393,7 +4392,7 @@ hour_day_summary <- readRDS("hour_day_summary.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -4453,7 +4452,7 @@ hour_day_acc_dur_plt
 
 <br><br>
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -4492,7 +4491,7 @@ weather_summary  <- readRDS("weather_summary.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -5003,7 +5002,7 @@ road_day_accident_count_summary <- ma_accidents_11 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -5113,7 +5112,7 @@ road_month_accident_count_summary <- ma_accidents_11 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -5307,7 +5306,7 @@ accident_duration_year <- ma_accidents_11 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -5330,7 +5329,7 @@ accident_duration_year <- readRDS("accident_duration_year.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -5407,7 +5406,7 @@ year_med_dur <- ma_accidents_11 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -5484,7 +5483,7 @@ Visualizing the median accident duration by year we see a dramatic change in val
 
 <br><br>
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -5498,7 +5497,7 @@ acc_dur_mode <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -5601,7 +5600,7 @@ summary_stats <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -5732,7 +5731,7 @@ get_labels <- function(y) {
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -5768,7 +5767,7 @@ box_2016 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -5880,7 +5879,7 @@ box_2017 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -5990,7 +5989,7 @@ box_2018 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -6100,7 +6099,7 @@ box_2019 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -6208,7 +6207,7 @@ box_2020 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -6320,7 +6319,7 @@ box_2021 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -6427,7 +6426,7 @@ box_2022 <- ma_accidents_10 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -6582,7 +6581,7 @@ ma_county_geo_4326 <- readRDS("ma_county_geo_4326.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -6626,7 +6625,7 @@ bins<-c(0,71029,150000,400000,600000,800000,1000000,1300000,Inf)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -6641,7 +6640,7 @@ pal<-colorBin(palette="RdYlBu",
             domain=ma_county_geo_4326$POP_COU,bins=bins)
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -6659,7 +6658,7 @@ ma_county_formated <- ma_county_geo_4326 |>
 
 ```
 
-<br>
+
 
 ```{r}
 #| echo: false
@@ -6703,7 +6702,7 @@ mytext <- paste(
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -6760,7 +6759,7 @@ map_county_pop_density_plt <- readRDS("map_county_pop_density_plt.rds")
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -6797,7 +6796,9 @@ county_map_pop_density <- readRDS("county_map_pop_density.rds")
 
 ```
 
-<br><br> <br><br>
+<br><br> 
+
+<br><br>
 
 ```{r}
 #| label: "ck-337"
@@ -6974,7 +6975,7 @@ arrange(desc(n))
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -7053,7 +7054,7 @@ ma_tract_accident |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -7087,7 +7088,7 @@ ma_tract_accident |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -7259,7 +7260,7 @@ ma_census4326 <- ma_tract_accident_3 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -7323,7 +7324,7 @@ bins<-c(0,50,500,1000,2000,3000,4000,6000,7000,8000,9500,Inf)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -7340,7 +7341,7 @@ pal<-colorBin(palette="RdYlBu",
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -7358,7 +7359,7 @@ ma_tract_formated <- ma_tract_accident_3 |>
 
 ```
 
-<br>
+
 
 ```{r}
 #| echo: false
@@ -7380,7 +7381,7 @@ ma_tract_formated  <- readRDS("ma_tract_formated.rds")
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -7401,7 +7402,7 @@ mytext <- paste(
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -7452,7 +7453,7 @@ map_tract_population_plt <- readRDS("map_tract_population_plt.rds")
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -8068,6 +8069,9 @@ census_tract_df_2 |>
 ### Linear and Linear Mized Effect Split
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 census_tract_df_2 <- census_tract_df_2 |> 
@@ -8118,10 +8122,10 @@ acci_census_df <- readRDS("acci_census_df.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-425"
 
+cat("**acci_census_df Split**", "\n")
 print(acci_census_df)
 
 
@@ -8204,14 +8208,18 @@ train_census_data  <- readRDS("train_census_data.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-432"
 
+cat("Train Census Data Dimensions", "\n")
 dim(train_census_data)
 
 
 ```
+
+
+<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -8246,10 +8254,10 @@ test_census_data <- readRDS("test_census_data.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-436"
 
+cat("Test Census Data Dimensions", "\n")
 dim(test_census_data)
 
 
@@ -8450,7 +8458,7 @@ test_census_data_2 |>
 
 <br><br>
 
-The result shows a count of only TRUE. This means that for our poisson test data, all its GEOIDs are in the poisson training data and thus no rows must be dropped before predicting.
+The result shows a count of only TRUE. This means that for our poisson test data, all GEOIDs are in the poisson training data and thus no rows must be dropped before predicting.
 
 <br><br>
 
@@ -8606,7 +8614,7 @@ lr <- readRDS("lr.rds")
 <br><br>
 
 
-<br><br>
+
 
 First, we'll check the p-value. 
 
@@ -8627,7 +8635,7 @@ lr_pvalue <- lr |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -8665,8 +8673,7 @@ lr_pvalue <- readRDS("lr_pvalue.rds")
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
 cat("Linear Regression Model 1 P-value: ",lr_pvalue, "\n")
@@ -8711,6 +8718,7 @@ lr_rsquared <- lr |>
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
 lr_rsquared <- round(lr_rsquared, 2)
@@ -8741,8 +8749,7 @@ lr_rsquared <- readRDS("lr_rsquared.rds")
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
 cat("Linear Regression Model 1 R-squared: ",lr_rsquared, "\n")
@@ -8811,8 +8818,7 @@ lr_rse <- readRDS("lr_rse.rds")
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
 cat("Linear Regression Model 2 RSE: ",lr_rse, "\n")
@@ -8903,6 +8909,7 @@ conf_interval_2 <- readRDS("conf_interval_2.rds")
 
 
 ```{r}
+#| echo: false
 
 cat("**Linear Regression Model 2 Confidence Intervals**", "\n")
 conf_interval_2
@@ -8968,8 +8975,7 @@ lr_2_pvalue <- readRDS("lr_2_pvalue.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
 cat("Linear Regression Model 2 P-value: ",lr_2_pvalue, "\n")
@@ -9029,8 +9035,7 @@ lr_2_rsquared <- readRDS("lr_2_rsquared.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 cat("Linear Regression Model 2 R-squared: ",lr_2_rsquared, "\n")
 
@@ -9092,8 +9097,7 @@ lr_2_rse <- readRDS("lr_2_rse.rds")
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
 
@@ -9336,17 +9340,19 @@ round(summary(brms_model)$spec_pars, 2)
 
 
 
-
+cat("Sinularity Check", "\n")
 performance::check_singularity(brms_model)
 
 
 ```
 
+<br><br>
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
-#| eval: false
 
+cat("******Collinearity Check******", "\n")
 performance::check_collinearity(brms_model)
 
 
@@ -9403,7 +9409,7 @@ brms_model_2 <- readRDS("brms_model_2.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -9542,7 +9548,7 @@ brms_2_distribution_ess <- summary(brms_model_2)$spec_pars
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -9598,7 +9604,7 @@ brms_2_random_ess <- summary(brms_model_2)$random$GEOID
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -9633,7 +9639,7 @@ brms_2_random_ess <- readRDS("brms_2_random_ess.rds")
 ```
 
 ```{r}
-#| echo
+#| echo: false
 
 cat("** Multilevel Hyperparameters ESS **", "\n")
 brms_2_random_ess
@@ -9651,7 +9657,7 @@ brms_model_2_fixed_ess <- summary(brms_model_2)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -9664,7 +9670,7 @@ brms_model_2_fixed_ess <- brms_model_2_fixed_ess$fixed
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -9739,7 +9745,7 @@ brms_2_sigma <- brms_2_sigma |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -9762,7 +9768,6 @@ brms_2_sigma  <- readRDS("brms_2_sigma.rds")
 
 <br><br>
 
-<br><br>
 
 ```{r}
 #| echo: false
@@ -9824,7 +9829,7 @@ tract_ranef_r <- ranef(brms_model_2)$GEOID[, , "Intercept"] |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -9866,7 +9871,7 @@ boundaries = ma_tract_data_6 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| eval: false
@@ -9968,6 +9973,7 @@ map_sf_r <- readRDS("map_sf_r.rds")
 #| code-fold: true
 #| code-summary: "Show Code:"
 
+cat("*********First Five Rows of map_sf_r*********", "\n", "\n")
 map_sf_r |> head()
 
 
@@ -10018,7 +10024,7 @@ map_analysis_r <- readRDS("map_analysis_r.rds")
 #| code-fold: true
 #| code-summary: "Show Code"
 
-
+cat("*********First Five Rows of map_analysis_r*********", "\n", "\n")
 map_analysis_r |> head()
 
 ```
@@ -10069,7 +10075,7 @@ neighbors_r  <- readRDS("neighbors_r.rds")
 #| echo: false
 
 
-cat("***neighbors Summary***", "\n")
+cat("***neighbors Summary***", "\n", "\n")
 summary(neighbors_r)
 
 
@@ -10196,7 +10202,7 @@ moran_analytical_r  <- readRDS("moran_analytical_r.rds")
 #| echo: false
 
 
-cat("-------Analytical Moran's I -------\n")
+
 print(moran_analytical_r)
 
 
@@ -10233,10 +10239,13 @@ fixed_coefficients <- exp(fixef(brms_model_2))
 
 ```
 
-<br>
+
 
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 fixed_coefficients <- round(fixed_coefficients,2)
@@ -10267,7 +10276,7 @@ fixed_coefficients <- readRDS("fixed_coefficients.rds")
 ```{r}
 #| echo: false
 
-cat("**********Bayesian Mixed Effects Model Fixed Coefficients**********", "\n")
+cat("**********Bayesian Mixed Effects Model Fixed Coefficients**********", "\n", "\n")
 fixed_coefficients
 
 
@@ -10355,7 +10364,7 @@ group_level_effects <- round(summary(brms_model_2)$random$GEOID,2)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -10393,7 +10402,7 @@ group_level_effects <- readRDS("group_level_effects.rds")
 ```{r}
 #| echo: false
 
-cat("********Group Level Effects********", "\n")
+cat("********Group Level Effects********", "\n", "\n")
 group_level_effects
 
 
@@ -10534,7 +10543,7 @@ bins<-c(0,50,500,1000,2000,3000,4000,6000,7000,8000,9500,Inf)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -10548,7 +10557,7 @@ pal<-colorBin(palette="RdYlBu",
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -10568,7 +10577,7 @@ mytext <- paste(
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -10612,7 +10621,7 @@ map_population_extreme_tract_high <- ma_census4326 |> leaflet(options = leafletO
 
 ```
 
-<br>
+
 
 ```{r}
 #| echo: false
@@ -10727,7 +10736,7 @@ map_population_extreme_tract_lower <- ma_census4326 |> leaflet(options = leaflet
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -11002,6 +11011,9 @@ my.options <- list(autoWidth = FALSE,
 ```
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -11377,19 +11389,27 @@ ppcheck_poi_2
 
 ```
 
-<br><br> <br><br>
+<br><br> 
+
+<br><br>
 
 ### **Model Evaluation**
 
 <br><br>
 
-*Model Convergence* <br>
+*Model Convergence* 
+
+
+<br>
 
 We’ll confirm the chains of our model converged.
 
 <br><br>
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 neg_binom_rhat_stat <- any(round(rhat(brms_poisson_2),0) > 1)
@@ -11440,7 +11460,7 @@ neg_binom__distribution_ess <- summary(brms_poisson_2)$spec_pars
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -11475,7 +11495,7 @@ neg_binom__distribution_ess <- readRDS("neg_bimo__distribution_ess.rds")
 ```{r}
 #| echo: false
 
-cat("** Negative Binomial Model Shape Parameter ESS **", "\n")
+cat("** Negative Binomial Model Shape Parameter ESS **", "\n", "\n")
 neg_binom__distribution_ess
 
 
@@ -11494,7 +11514,7 @@ negative_binom__random_ess <- round(summary(brms_poisson_2)$random$GEOID,2)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -11532,7 +11552,7 @@ negative_binom__random_ess <- readRDS("negative_binom__random_ess.rds")
 ```{r}
 #| echo: false
 
-cat("**Negative Binomial Model Random Hyperparameter ESS**", "\n")
+cat("**Negative Binomial Model Random Hyperparameter ESS**", "\n", "\n")
 
 negative_binom__random_ess
 
@@ -11606,7 +11626,7 @@ neg_binom_fixed_ess <- readRDS("neg_binom_fixed_ess.rds")
 
 
 
-cat("** Negative Binomial Model Fixed Coefficients ESS **", "\n")
+cat("** Negative Binomial Model Fixed Coefficients ESS **", "\n", "\n")
 neg_binom_fixed_ess
 
 
@@ -11677,7 +11697,7 @@ pos_shape_estimate <- readRDS("pos_shape_estimate.rds")
 #| echo: false
 
 
-cat("Negative Binomial Model Shape Estimate: ", pos_shape_estimate, "\n")
+cat("Negative Binomial Model Shape Estimate: ", pos_shape_estimate, "\n", "\n")
 
 
 ```
@@ -11740,7 +11760,7 @@ tract_ranef <- ranef(brms_poisson_2)$GEOID[, , "Intercept"] |>
 
 ```
 
-<br><br> <br><br>
+<br><br> 
 
 ```{r}
 #| echo: false
@@ -11762,16 +11782,12 @@ tract_ranef <- readRDS("tract_ranef.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
-
-
-
-
+cat("****First Fice Rows Negative Binomial Census Tract Random Effects****", "\n", "\n")
 head(tract_ranef)
 
 ```
@@ -11829,12 +11845,10 @@ map_sf <- readRDS("map_sf.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
-
-
-map_sf
+cat("****************First Six Rows map_sf************", "\n", "\n")
+map_sf |> head() |> data.table()
 
 
 
@@ -11842,7 +11856,7 @@ map_sf
 
 <br><br>
 
-<br><br>
+
 
 From the output of the map_sf dataset, there are NAs in some of the columns. We will filter the map_sf dataset to include only tracts having estimated random effects.
 
@@ -11884,12 +11898,11 @@ map_analysis <- readRDS("map_analysis.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
-
-map_analysis
+cat("************First Six Rows Map Analysis************", "\n", "\n")
+map_analysis |> head() |> data.table()
 
 
 
@@ -11943,7 +11956,7 @@ neighbors <- readRDS("neighbors.rds")
 #| code-summary: "Show Code"
 
 
-cat("***neighbors Summary***", "\n")
+cat("***neighbors Summary***", "\n", "\n")
 
 summary(neighbors)
 
@@ -11952,11 +11965,14 @@ summary(neighbors)
 
 <br><br>
 
-From the summary tells us somethiong about the neighborhhod. The average number of neighbors (adjacent polygons) is 5.6. we can say that on average, census tracts have 5.6 meighbors. There is one link (census tract) with no neighbors. Under 'Link number distribution' we get detatiled breakdown of connected neighbors.  There are 13 least connected regions (only one neighbor). There are 338 regions that have 6 connected neighbors.  The most connected region has 17 neigbors.  
+From the summary tells us somethiong about the neighborhhod. The average number of neighbors (adjacent polygons) is 5.6. we can say that on average, census tracts have 5.6 meighbors. There is one link (census tract) with no neighbors. Under 'Link number distribution' we get detatiled breakdown of connected neighbors.  There are 13 least connected regions (only one neighbor).   The most connected region has 17 neigbors.  
 
 Becasue there is one census tract with zero neighbors, we will handle this island/isolated tract by using the nb2listw function from the spdep library. Ther nb2listw function will create a ‘listw’ type spatial weights object.
 
-Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors. <br><br>
+Setting the zero.policy = TRUE allows tracts without neighbors to remain without causing and error. Setting style = "W" (row-standardised) up-weights units around the edge of our analysis area that have fewer neighbors. 
+
+
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -11993,8 +12009,8 @@ weights_list <- readRDS("weights_list.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 
 
 
@@ -12007,7 +12023,9 @@ weights_list
 
 We can now calculate the Moran's I test. 
 
-Moran's I is a way to measure spatial autocorrelation.  It's a way to quantify how closely values are clustered together. 
+We'll again review how to evaluate a Moran's I test.
+
+<br>
 
 The value for Moran's I can range from -1 to 1 where:
 
@@ -12035,6 +12053,8 @@ I < 0: Census tracts are perfectly dispersed. Think of our map of squares as a c
 
 
 We'll use the moran.test from the spdep library.
+
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -12076,7 +12096,7 @@ moran_analytical <- readRDS("moran_analytical.rds")
 ```{r}
 #| echo: false
 
-cat("-------Analytical Moran's I -------\n")
+
 print(moran_analytical)
 
 ```
@@ -12102,19 +12122,43 @@ Because the p-value is less than 0.05 and I is greater than 0: This means there 
 The Moran's I test detected residual spatial clustering in our first Bayesian mixed effects poisson model. As such, to account for this spatial neighbor structure, we will build a spatial conditional autoregressive (CAR) for our next bayesian mixed effect model.
 
 A CAR model predicts values on a map by assuming that nearby areas look like their neighbors. In regular statistics, like we discussed earlier, models assume every data point is completely independent.  On a map, that isn’t true.  What happens in one census tract is usually tied to what happens right next door.  
-Breaking down CAR:
+
 Autoregressive: A locations value is predicted using values from the same dataset.
-Conditional: The model predicts the value of a sing area given (conditioned on) the values of its immediate neighbors.
+Conditional: The model predicts the value of a single area given (conditioned on) the values of its immediate neighbors.
 
 Instead of trying to calculate how every single place on a map affects every other place all at once, a CAR model zooms in on local neighborhoods.  So, to estimate a value for census tract A, it looks at the average of the census tracts touching census tract A’s borders. 
 
+Our first CAR model was structure type 'escar' (exact sparse CAR).  Warning messages were returned after fitting the model.  Bulk and tail ESS were very low (low hundreds).  To fix this problem we used a type structure 'ICAR' (Intrinsic conditional autoregressive).  ICAR is a special case of a CAR model. 
 
-A CAR mnodel decomposes tract-level variation into two components:
+An ICAR model helps describe how a quantity varies across neighboring places.  It assumes that areas next to each other tend to have similar values, while allowing the pattern to change across the map.  Each area is related to the values in its neighboring areas.  The model focuses on differences between neighbors, rather than setting a fixed overall level for the spatial pattern.  
 
-1.  Spatial structure variation: Risk that is smoothed across adjancent neighboring tracts.
-2.  Unstructured variation: Tract specific idiosyncratic (unique or distinctive) risk.
+First, though we will be using the term ‘ICAR model’ it should explain that an ICAR is not a model, rather it is a special case of a CAR model. We should think of it as an ICAR prior. An ICAR prior is used for latent spatial effects, not as a probability model for observed data by itself.  For spatial statistics, think of latent spatial effects as unobserved geographic factors that cause nearby regions to have similar outcomes even after accounting for known variables.  Latent spatial effects can happen due to unmeasured local factors such as local infrastructure, that are not included as predictors, or spatial spillover like activity or conditions in one area influencing neighboring areas (such as commuting).  
+For our model this means:
+Neighbor structure - Areas are linked according to an adjacency or weight matrix (such as the ones we created when testing for spatial autocorrelation). 
+Smoothing - Effects for neighboring areas are encouraged to be similar.
+Constraint – A condition such as requiring effects to sum to zero. 
+A sum-to-zero constraint required spatial effects for all regions to add up to zero.  The overall intercept then represents the average level, while each region’s effect describes how that region differs from the average.  
+Example:
+Census Tract		Spatial Effect
+Tract 1				-2
+Tract 2				0
+Tract 3				2
+Total				0
+Tract 1 is below the average, Tract 2 is at the average, and Tract 3 is above the average. 
 
-<br><br> <br><br>
+The ICAR prior will be used within our larger negative binomial model. 
+
+
+
+
+
+
+
+<br><br> 
+
+
+<br><br>
+
 
 ### CAR data preparation
 
@@ -12313,7 +12357,7 @@ nb_statewide <- readRDS("nb_statewide.rds")
 ```{r}
 #| echo: false
 
-cat("--Summary Structure of neighbor object nb_statewide  --\n")
+cat("**Summary Structure of neighbor object nb_statewide **", "\n", "\n")
 print(nb_statewide)
 
 
@@ -12499,10 +12543,10 @@ Final check to verify strict alignment.
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
-#| eval: false
 
 
 
+cat("***Strict Alignment Check***", "\n", "\n")
 stopifnot(identical(levels(train_census_data_3$GEOID), rownames(W_bin)))
 cat("Total connected tracts: ", length(rownames(W_bin)), "\n")
 cat("Total modeling rows:  ", nrow(train_census_data_3), "\n")
@@ -12520,11 +12564,11 @@ Results displayed, thus our data passed verification of strict alignment.
 
 <br><br>
 
-Now that our data is prepared, we can fit the CAR model.
+Now that our data is prepared, we can fit the ICAR model.
 
 <br><br>
 
-For our brm formula, within the car function we have the argument type = "icar". This stands for "Intrinsic CAR". It automatically enforces the sum-to-zero contraint. Our random effect is gr = GEOID within the car function.
+For our brm formula, within the car function we have the argument type = "icar". This is the ICAR prior we reviewed ealier.  Our random effect is gr = GEOID within the car function.
 
 For control, adapt_delta = 0.98 forces the brm model to take smaller steps, preventing chains from getting stuck along ridges in the spatial posterior geometry.
 
@@ -12617,6 +12661,233 @@ summary(brms_poisson_3)
 
 ```
 
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+icar_rhat_stat <- any(round(rhat(brms_poisson_3),0) > 1)
+
+
+
+```
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(icar_rhat_stat, "icar_rhat_stat.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+icar_rhat_stat <- readRDS("icar_rhat_stat.rds")
+
+```
+
+<br><br>
+
+
+```{r}
+#| echo: false
+
+cat("**ICAR Rhat greater than 1**", "\n")
+icar_rhat_stat
+
+
+
+```
+
+<br><br>
+
+All chains from the ICAR model converged. 
+
+
+<br><br>
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+icar_distribution_ess <- summary(brms_poisson_3)$spec_pars
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+icar_distribution_ess <- icar_distribution_ess |> 
+    select(6:7)
+
+
+```
+
+<br><br>
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(icar_distribution_ess, "icar_distribution_ess.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+icar_distribution_ess <- readRDS("icar_distribution_ess.rds")
+
+```
+
+```{r}
+#| echo: false
+
+cat("**ICAR Model Shape Parameter ESS**", "\n", "\n")
+icar_distribution_ess
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+icar_fixed_ess <- summary(brms_poisson_3)
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+icar_fixed_ess <- icar_fixed_ess$fixed
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+icar_fixed_ess <- icar_fixed_ess |> 
+    select(6:7)
+
+
+```
+
+<br><br>
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(icar_fixed_ess, "icar_fixed_ess.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+icar_fixed_ess <- readRDS("icar_fixed_ess.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+cat("**ICAR Model Fixed Coefficients ESS**", "\n", "\n")
+round(icar_fixed_ess,0)
+
+
+```
+
+<br><br>
+
+
+```{r}
+
+icar_random_ess <- summary(brms_poisson_3)$random$GEOID
+
+
+
+```
+
+```{r}
+
+
+icar_random_ess <- icar_random_ess |> 
+    select(6,7)
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+
+```{r}
+
+icar_random_ess
+
+
+```
+
+
+<br><br>
+
+
+
+The estimated sample sizes for our ICAR model are all in the thousands, resolving the sampling issue.    By enforcing the sum-to-zero constraint across tracts, the ICAR eliminated collinearity between the baseline intercept and the spatial field (census tract)
+
+
+
+<br><br>
+
+
+
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -12629,7 +12900,7 @@ brms_pos_3_shape <- round(summary(brms_poisson_3)$spec_pars, 2)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -12669,7 +12940,7 @@ brms_pos_3_shape  <- readRDS("brms_pos_3_shape.rds")
 ```{r}
 #| echo: false
 
-cat("****** brms_pos_3 Shape ******")
+cat("**********brms_pos_3 Shape**********", "\n", "\n")
 brms_pos_3_shape
 
 
@@ -12726,7 +12997,7 @@ count_model_compare
 
 The icar model's shape estimate of 15.87 is only margionally larger than the negative binomial model's 15.84.  
 
-The results from our model comparison shows the model on the top row (icar model) as our best-performing reference model by point estimate.  The icar model has a slighlly higher expected Log predictive density (4.2 log-likelhood units better our-of-sample fit across the dataset).  In Bayesian model selection a difference in ELPD is generally considered statiscally meaningful only when the eldp_diff > 2 x se_diff.  Plugging our results into this formula we get 2 x 10 = 20.  Since the elpd_diff is less than 20, we can say our models are statiscally identical. Neither model outperforms the other in predicting held-out observations from the dataset. Recall that the negative binomial model had a Moran's I of 0.35, which means it vilotes spatial independence.  As such, we will choose the ICAR model for our final count model as it captures the true depdendence structure, borrows strnegth across neighboring census tracts, and prevents noisy estimates in low count census tracts. 
+The results from our model comparison shows the model on the top row (icar model) as our best-performing reference model by point estimate.  The icar model has a slighlly higher expected Log predictive density (4.2 log-likelhood units better our-of-sample fit across the dataset).   Recall that the negative binomial model had a Moran's I of 0.35, which means it vilotes spatial independence.  As such, we will choose the ICAR model for our final count model as it captures the true depdendence structure, borrows strnegth across neighboring census tracts, and prevents noisy estimates in low count census tracts. 
 
 <br><br>
 
@@ -12828,6 +13099,42 @@ pp_checl(brms_poisson_3)
 ```
 
 <br><br>
+
+### SDCAR
+
+<br><br>
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+
+```
+
+
+```{r}
+
+
+
+
+
+
+```
+
+<br><br>
+
+SDCAR estimate of 2.98 means there is substantial variation in accident risk across tracts after controlling for population, seasonality, and day type.  Neighboring tracts strongly smooth one another’s baseline expectations. 
+
 
 <br><br>
 
@@ -13237,7 +13544,7 @@ W_mainland   <- nb2mat(nb_mainland, style = "B")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -13295,21 +13602,7 @@ W_mainland  <- readRDS("W_mainland.rds")
 
 ```
 
-```{r}
 
-
-
-
-
-```
-
-```{r}
-
-
-
-
-
-```
 
 ```{r}
 #| code-fold: true
@@ -13325,7 +13618,7 @@ map_icar <- map_mainland %>%
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -13361,7 +13654,6 @@ map_leaflet_icar <- st_transform(map_icar, 4326)
 
 ```
 
-<br><br>
 
 ```{r}
 #| echo: false
@@ -13397,7 +13689,7 @@ max_val <- max(abs(log(map_icar$spatial_RR)), na.rm = TRUE)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -13415,7 +13707,7 @@ pal_car <- colorNumeric(
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -13428,7 +13720,7 @@ map_icar_sf <- st_transform(map_icar, 4326)
 
 ```
 
-<br>
+
 
 ```{r}
 #| echo: false
@@ -13470,7 +13762,7 @@ labels_car <- sprintf(
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -13549,7 +13841,7 @@ extreme_tract_high_count_plt <- readRDS("extreme_tract_high_count_plt.rds")
 
 <br><br>
 
-<br><br>
+
 
 To help with the interpretation of our maps we’ll review the terms used and how they apply to our analysis.
 
@@ -13668,7 +13960,7 @@ extreme_tract_low_count_plt <- map_icar_sf|> leaflet(options = leafletOptions(mi
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -13727,7 +14019,7 @@ test_census_data_3 <- test_census_data_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -13751,7 +14043,7 @@ test_census_data_3  <- readRDS("test_census_data_3.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -13768,7 +14060,7 @@ pred_expected_test <- posterior_epred(
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -13805,7 +14097,7 @@ pred_counts_test <- posterior_predict(
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -13828,7 +14120,7 @@ pred_counts_test <- readRDS("pred_counts_test.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -13995,7 +14287,6 @@ pred_expected_train <- posterior_epred(
 
 ```
 
-<br><br>
 
 ```{r}
 #| echo: false
@@ -14031,7 +14322,7 @@ pred_counts_train <- posterior_predict(
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -14070,7 +14361,7 @@ ci_upper_95_train = apply(pred_counts_train, 2, quantile, prob = 0.975)
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -15076,20 +15367,27 @@ Barreda, S., & Silbert, N. (2023). *Bayesian multilevel models for repeated meas
 
 Burkner, “The R Journal: Advanced Bayesian Multilevel Modeling with the R Package brms”, The R Journal, 2018
 
+Burkner, "Journal of Statistical Software: brms: An R Package for Bayesian Multilevel Models Using Stan", Journal of Statistical Software, 2017
+
+Burkner, P., *Autocorrelation Structures*. https://deepwiki.com/paul-buerkner/brms/6.3-autocorrelation-structures 
+
+Burkner, P., *brms*. https://paulbuerkner.com/brms/index.html
+
 Carmen, R., Langeraert, W., & Van Daele, T. (2024, November 26). *Tutorial bayesian statistics*. Inbo.Be. https://tutorials.inbo.be/html/workshop_1_mcmc_en_brms_eng.html
 
 Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013). *Bayesian data analysis*. Chapman & Hall/Crc.
-
-Jenkins, N. (2021, October 14). Bayesian Data Analysis with BRMS. Nick Jenkins. https://academic-demo.netlify.app/post/bda_in_r/bayes_with_brms/
 
 Kurz, A. S. (2025, April 15). Doing Bayesian Data Analysis in BRMS and the tidyverse. Bookdown.Org. https://bookdown.org/content/8ba612b7-90f2-4ebc-b329-0159008e2340/
 
 McElreath, R. (2020). *Statistical rethinking: A bayesian course with examples in R and Stan*. CRC Press.
 
+Morris, M. (2015). Spatial models in stan: Intrinsic auto-regressive models for areal data. https://mc-stan.org/learn-stan/case-studies/icar_stan.html
+
 Pebesma, E. J., & Bivand, R. (2023). *Spatial data science: With applications in R*. CRC Press, Taylor & Francis Group.
 
 Walker, K. (2022). *Analyzing US Census Data*. CRC Press.
 
-Read, Q. D. (2025, September 9). A crash course in bayesian mixed models with BRMS (lesson 3). Retrieved December 4, 2026, from Github.io website: https://usda-ree-ars.github.io/SEAStats/brms_crash_course/brms_crash_course_lesson3
+Read, Q. D. (2025, September 9). A crash course in bayesian mixed models with BRMS (lesson 3). https://usda-ree-ars.github.io/SEAStats/brms_crash_course/brms_crash_course_lesson3
 
-Spatial autocorrelation — R Spatial. (n.d.). Retrieved December 4, 2026, from rspatial.org website: https://rspatial.org/raster/analysis/3-spauto.html
+Spatial autocorrelation — R Spatial. (n.d.). https://rspatial.org/raster/analysis/3-spauto.html
+
