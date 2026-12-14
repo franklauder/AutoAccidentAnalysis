@@ -11717,11 +11717,9 @@ The Shape estimate for our Negative Binomial model is 15.84 which indicates smal
 
 *Spatial Autocorrelation*
 
-Spatial autocorrelation is the tendency for nearby locations to have similar values, for example neighboring areas with similar accident durations or accident counts. Traditional statistical methods assume observations are independent.  Spatial data often vilolates this assumption because nearby locations tend to influence one another. For our analysis, we are checking for spatial autocorrelation between census tracts i.e do census tracts have similiar accident durations. If there is spatial autocorrelation, census tracts of a similiar size would be spatially clustered. Positive autocorrelation means similar values cluster together; negative autocorrelation means nearby values tend to differ. 
+We’ll now check for spatial autocorrelation as we did with the Linear Bayesian mixed-effects model. For the negative-binomial model, we’ll be checking if census tracts have similar number of accidents. 
 
-We’ll use Moran’s I test to calculate if there is autocorrelation and how strong it is. 
-
-Before we can calculate Moran’s, preparation steps must be completed.
+ Start with preparation steps.
 
 <br><br>
 
@@ -12124,7 +12122,9 @@ Because the p-value is less than 0.05 and I is greater than 0: This means there 
 
 ## Conditional Autoregressive Model (CAR)
 
-<br><br> <br><br>
+<br><br>
+
+ <br><br>
 
 The Moran's I test detected residual spatial clustering in our first Bayesian mixed effects poisson model. As such, to account for this spatial neighbor structure, we will build a spatial conditional autoregressive (CAR) for our next bayesian mixed effect model.
 
@@ -12291,7 +12291,7 @@ islands  <- readRDS("islands.rds")
 
 <br><br>
 
-map_statewide\[-islands, \] - Removes islands from spatial polygon
+map_statewide\[-islands, ] - Removes islands from spatial polygon
 
 <br>
 
@@ -12652,13 +12652,13 @@ icar_model <- readRDS("icar_model.rds")
 
 ```
 
-## evaluation
+## Model Evaluation
 
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 
 
 
@@ -12706,7 +12706,7 @@ icar_rhat_stat <- readRDS("icar_rhat_stat.rds")
 ```{r}
 #| echo: false
 
-cat("**ICAR Rhat greater than 1**", "\n")
+cat("**ICAR Rhat greater than 1**", "\n", "\n")
 icar_rhat_stat
 
 
@@ -12869,7 +12869,7 @@ icar_random_ess <- icar_random_ess |>
 
 
 
-The estimated sample sizes for our ICAR model are all in the thousands, resolving the sampling issue.    By enforcing the sum-to-zero constraint across tracts, the ICAR eliminated collinearity between the baseline intercept and the spatial field (census tract)
+The estimated sample sizes for our ICAR model are all in the thousands, resolving the sampling issue.  By enforcing the sum-to-zero constraint across tracts, the ICAR eliminated collinearity between the baseline intercept and the spatial field (census tract)
 
 
 
@@ -13063,7 +13063,7 @@ round(irr_table_3, 2)
 
 <br><br>
 
-Because we performed exponentiation on the credible intervals they’re interpreted differently than we have in our previous models.  On the log scale, no effect is 0.0.  Once exponentiated, 'no effect' becomes 1.0.  So, if the lower and upper credible intervals exclude 1, there  is strong posterior evidence of a real multiplicative shift of accident rates.  If the interval includes 1.0, the effect is no different than from the baseline. This is the same as zero appearing in confidence intervals.  From our coefficient table we can exclude temp_z, Month2, Month5, Month6, Month7 and Month8 as all have intervals that include 1.0. 
+Because we performed exponentiation on the credible intervals they’re interpreted differently than we have in our previous models.  On the log scale, no effect is 0.0.  Once exponentiated, 'no effect' becomes 1.0.  So, if the lower and upper credible intervals exclude 1, there is strong posterior evidence of a real multiplicative shift of accident rates.  If the interval includes 1.0, the effect is no different than from the baseline. This is the same as zero appearing in confidence intervals.  From our coefficient table we can exclude temp_z, Month2, Month5, Month6, Month7 and Month8 as all have intervals that include 1.0. 
 <br>
 After controlling for residential population and local spatial effects, the following coefficient estimates are: 
 Month3 (March) – Accident rates drop by 15% relative to the reference month of January. 
@@ -13079,9 +13079,8 @@ Day_typeWeekend– Accident rates drop by 96% on weekends relative to weekdays.
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
 #| eval: false
+#| echo: false
 
 
 
@@ -13242,12 +13241,11 @@ icar_summary <- readRDS("icar_summary.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
 
-
+cat("*****First Six Rows of ICAR Summary*****", "\n", "\n")
 head(icar_summary)
 
 ```
@@ -13302,7 +13300,7 @@ plot_df <- readRDS("spatial_risk_df.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -13427,10 +13425,9 @@ extremes_df <- readRDS("extremes_df.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
-
+cat("******Extreme Tracts******", "\n", "\n")
 print(extremes_df, n=80)
 
 
@@ -13451,7 +13448,7 @@ print(extremes_df |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -14117,6 +14114,7 @@ pred_counts_test <- readRDS("pred_counts_test.rds")
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -14133,16 +14131,32 @@ test_predictions <- test_census_data_3 |>
 
 <br><br>
 
-Test Predictions
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(test_predictions, "test_predictions.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+test_predictions <- readRDS("test_predictions.rds")
+
+```
+
+
 
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 
-
+cat("******First Six Rows Test Predictions******", "\n", "\n")
 test_predictions |> head()
 
 
@@ -14150,12 +14164,7 @@ test_predictions |> head()
 
 <br><br>
 
-```{r}
 
-
-
-
-```
 
 <br><br>
 
@@ -14486,7 +14495,7 @@ cov_95_test <- mean(test_actual >= ci_lower_95 & test_actual <= ci_upper_95)
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -14623,7 +14632,7 @@ cat("Absolute 95% Interval Coverage Difference: ", round(cov_interval_diff, 2), 
 
 <br><br>
 
-The absolute 95% coverage difference of -0.01 indicates no overfitting. Coverage differences between 0.0 and -2.0 (Interval Coverage \>= 93%) indicates no overfitting. Our model is well calibrated. Predictive uncertainty generalizes across time and census tracts.
+The absolute 95% coverage difference of -0.01 indicates no overfitting. Coverage differences between 0.0 and -2.0 (Interval Coverage >= 93%) indicates no overfitting. Our model is well calibrated. Predictive uncertainty generalizes across time and census tracts.
 
 <br><br>
 
@@ -14778,7 +14787,7 @@ cat("Mean CRPS Test/Train Ratio; ", round(crps_ratio,2), "\n")
 
 <br><br>
 
-The low CRPS values (\< 0.5 on both train and test sets) reflect strong concentration of the predictive mass around the observed accident counts. The ratio of 1.11 (11% increase in test from training), means the distributional scoring remains tightly aligned.
+The low CRPS values (< 0.5 on both train and test sets) reflect strong concentration of the predictive mass around the observed accident counts. The ratio of 1.11 (11% increase in test from training), means the distributional scoring remains tightly aligned.
 
 <br><br>
 
@@ -14804,7 +14813,7 @@ test_results <- test_census_data_3 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -14852,7 +14861,7 @@ tract_error_summary <- test_results |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -14910,10 +14919,9 @@ top_underpredicted  <- readRDS("top_underpredicted.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
-
+cat("******Top Twenty Underpredicted Census Tracts******", "\n", "\n")
 print(top_underpredicted, n=20)
 
 
@@ -14961,10 +14969,9 @@ top_overpredicted <- readRDS("top_overpredicted.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
-
+cat("******Top Twenty Overpredicted Census Tracts******", "\n", "\n")
 print(top_overpredicted, n=20)
 
 
@@ -15016,10 +15023,9 @@ top_volatile <- readRDS("top_volatile.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
-
+cat("******Top Twenty Volatile Census Tracts******", "\n", "\n")
 print(top_volatile |> 
     arrange(desc(mean_bias)), n=40)
 
@@ -15028,7 +15034,7 @@ print(top_volatile |>
 
 <br><br>
 
-These census tracts show the largest absolute swing in raw accident counts, regardless of direction.
+These census tracts, based on the Mean Bias, show the largest absolute swing in raw accident counts, regardless of direction.
 
 <br><br>
 
@@ -15091,7 +15097,7 @@ map_test_errors_cls <- st_crs(map_test_errors)
 #| code-fold: true
 #| code-summary: "Show Code"
 
-
+cat("Test Dataframe Coordianbte System", "\n")
 map_test_errors_cls$input
 
 
@@ -15172,7 +15178,7 @@ map_test_errors4326_cls <- st_crs(map_test_errors_4326)
 #| code-fold: true
 #| code-summary: "Show Code"
 
-
+cat("Map Test Errors Coordinate System", "\n")
 map_test_errors4326_cls$input
 
 
@@ -15185,7 +15191,7 @@ map_test_errors4326_cls$input
 #| code-summary: "Show Code"
 
 
-
+cat("*******Mean Bias Missing Values******", "\n", "\n")
 map_test_errors_4326 |> 
     filter(is.na(mean_bias))
 
@@ -15211,7 +15217,7 @@ bins<-c(-8.7,-4.0,-1.0,-0.5, 0.0,0.5,1.0,2.0,3.5, 4.0,7.0,Inf)
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -15225,7 +15231,7 @@ pal<-colorBin(palette="RdYlBu",
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
@@ -15246,7 +15252,7 @@ labels_car <- sprintf(
 
 ```
 
-<br>
+
 
 ```{r}
 #| code-fold: true
