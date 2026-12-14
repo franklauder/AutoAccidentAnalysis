@@ -12842,11 +12842,23 @@ round(icar_fixed_ess,0)
 
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
 #| eval: false
-#| echo: false
 
-icar_random_ess <- summary(brms_poisson_3)$random$GEOID
+icar_random_ess <- sdcar_est <- round(summary(brms_poisson_3)$cor_pars,2)
 
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+
+
+icar_random_ess <- icar_random_ess |> 
+    select(6,7)
 
 
 ```
@@ -12855,9 +12867,26 @@ icar_random_ess <- summary(brms_poisson_3)$random$GEOID
 #| eval: false
 #| echo: false
 
+saveRDS(icar_random_ess , "icar_random_ess.rds")
 
-icar_random_ess <- icar_random_ess |> 
-    select(6,7)
+
+```
+
+```{r}
+#| echo: false
+
+icar_random_ess  <- readRDS("icar_random_ess.rds")
+
+
+```
+
+<br><br>
+
+```{r}
+#| echo: false
+
+cat("Correlation Structure ESS", "\n", "\n")
+icar_random_ess
 
 
 ```
@@ -12869,7 +12898,7 @@ icar_random_ess <- icar_random_ess |>
 
 
 
-The estimated sample sizes for our ICAR model are all in the thousands, resolving the sampling issue.  By enforcing the sum-to-zero constraint across tracts, the ICAR eliminated collinearity between the baseline intercept and the spatial field (census tract)
+The estimated sample sizes for our ICAR model are all in the high hundreds to  thousands, resolving the sampling issue.  By enforcing the sum-to-zero constraint across tracts, the ICAR eliminated collinearity between the baseline intercept and the spatial field (census tract)
 
 
 
@@ -13095,45 +13124,7 @@ pp_checl(brms_poisson_3)
 
 <br><br>
 
-```{r}
-
-
-
-
-
-```
-
-```{r}
-
-
-
-
-
-
-```
-
-
-```{r}
-
-
-
-
-
-
-```
-
-<br><br>
-
-SDCAR estimate of 2.98 means there is substantial variation in accident risk across tracts after controlling for population, seasonality, and day type.  Neighboring tracts strongly smooth one another’s baseline expectations. 
-
-
-<br><br>
-
-### Model Visualization
-
-<br><br>
-
-Extract ICAR tract random effects
+Think of the SDCAR estimate as a conditional (local) scale parameter. It governs the differences between adjacent tracts. Each tract is compared to the average of its immediate connected neighbors.  It controls how strongly accident risk can shift from one census tract to the adjacent census tract across shared borders.
 
 <br><br>
 
@@ -13143,12 +13134,79 @@ Extract ICAR tract random effects
 #| eval: false
 
 
+sdcar_est <- round(summary(brms_poisson_3)$cor_pars,2)
 
-spatial_effects <- summary(brms_poisson_3)$random$GEOID 
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
+
+
+
+sdcar_est <- sdcar_est |> 
+    select(1:4)
+
+
+```
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(sdcar_est, "sdcar_est.rds")
+
+
+
+```
+
+```{r}
+#| echo: false
+
+
+sdcar_est <- readRDS("sdcar_est.rds")
+
 
 ```
 
 <br><br>
+
+```{r}
+#| echo: false
+
+
+cat("ICAR Model - Spatial Scale Parameter", "\n", "\n")
+sdcar_est
+
+
+```
+
+<br><br>
+
+The spatial scale parameter (SDCAR)  of 2.98 means there is substantial variation in accident risk across tracts after controlling for population, seasonality, and day type.  Neighboring tracts strongly smooth one another’s baseline expectations. 
+
+
+<br><br>
+
+### Model Visualization
+
+<br><br>
+
+Data needs to be prepared for creating visualizations for our models. 
+
+<br>
+
+Extract ICAR tract random effects
+
+<br><br>
+
+
+
+
 
 Pulling directly via posterior draws:
 
@@ -13190,30 +13248,26 @@ icar_draws <- readRDS("icar_draws.rds")
 
 <br><br>
 
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 #| eval: false
 
 
-
-
 icar_summary <- summarise_draws(
-  icar_draws,
-  "mean",
-  ~quantile(.x, probs = c(0.025, 0.975))
-) %>%
-  mutate(
-    # Extracts row index to map back to GEOID factor levels
-    idx = parse_number(variable),
-    GEOID = levels(train_census_data_3$GEOID)[idx],
-    spatial_RR = exp(mean),
-    spatial_RR_lower = exp(`2.5%`),
-    spatial_RR_upper = exp(`97.5%`)
-  ) %>%
-  select(GEOID, spatial_log = mean, spatial_RR, spatial_RR_lower, spatial_RR_upper)
-
-
+    icar_draws,
+    "mean",
+    ~quantile(.x, probs = c(0.025, 0.975))
+) |> 
+    mutate(
+        idx = parse_number(variable),
+        GEOID = levels(train_census_data_3$GEOID)[idx],
+        spatial_RR = exp(mean),
+        spatial_RR_lower = exp('2.5%'),
+        spatial_RR_upper = exp('97.5%')
+    ) |> 
+    select(GEOID, spatial_log = mean, spatial_RR, spatial_RR_lower, spatial_RR_upper)    
 
 
 ```
@@ -13252,6 +13306,9 @@ head(icar_summary)
 
 <br><br>
 
+
+
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -13259,20 +13316,19 @@ head(icar_summary)
 
 
 
-spatial_risk_df <- icar_summary %>%
-  arrange(spatial_RR) %>%
-  mutate(
-    rank = row_number(),
-    # Categorize whether tract is significantly higher, lower, or average
-    significance = case_when(
-      spatial_RR_lower > 1.0 ~ "Significantly Higher Risk",
-      spatial_RR_upper < 1.0 ~ "Significantly Lower Risk",
-      TRUE                   ~ "Average Risk"
-    ),
-    significance = factor(significance, levels = c(
-      "Significantly Lower Risk", "Average Risk", "Significantly Higher Risk"
-    ))
-  )
+spatial_risk_df <- icar_summary |> 
+    arrange(spatial_RR) |> 
+    mutate(
+      rank = row_number(),
+      significance = case_when(
+        spatial_RR_lower > 1.0 ~ "Significantly Higher Risk",
+        spatial_RR_upper < 1.0 ~ "Signficantly Lower Risk",
+        TRUE                   ~ "Average Risk"
+      ),
+      significance = factor(significance, levels = c(
+        "Significantly Lower Risk","Average Risk","Significantly Higher Risk" 
+      ))
+    )
 
 
 
@@ -13295,12 +13351,36 @@ saveRDS(spatial_risk_df, "spatial_risk_df.rds")
 #| echo: false
 
 
-plot_df <- readRDS("spatial_risk_df.rds")
+spatial_risk_df <- readRDS("spatial_risk_df.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+
+cat("*******First Six Rows of Spatial Risk Data Frame******", "\n", "\n")
+spatial_risk_df |> head()
+
+
+```
+
+<br><br>
+
+```{r}
+#| echo: false
+
+
+cat("******Last Six Rwos of Spatial Data Frame", "\n", "\n")
+spatial_risk_df |> tail()
 
 
 ```
 
 
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -13386,17 +13466,16 @@ tract_spatial_risk_plt
 
 <br><br>
 
+
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 #| eval: false
 
-
-
-extremes_df <- spatial_risk_df %>%
-  filter(rank <= 40 | rank > (max(rank) - 40)) %>%
-  mutate(GEOID = factor(GEOID, levels = GEOID))
-
+extremes_df <- spatial_risk_df |> 
+    filter(rank <= 40 | rank > (max(rank) - 40)) |> 
+    mutate(GEOID = factor(GEOID, levels = GEOID))
 
 
 ```
