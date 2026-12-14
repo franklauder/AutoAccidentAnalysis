@@ -214,8 +214,8 @@ options(browser="false", scipen = 999, max.print = 20000)
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-6"
 
 
@@ -234,11 +234,17 @@ Our dataset has 61,996 rows and 46 columns.
 #| label: "ck-7"
 
 
-
+cat("******MA accidents structure******", "\n", "\n")
 MA_accidents |> glimpse()
 
 
 ```
+
+<br><br>
+
+
+Our dataset has 61,996 rows and 46 columns.
+
 
 <br><br>
 
@@ -262,7 +268,7 @@ summary(MA_accidents)
 #| label: "ck-9"
 
 
-
+cat("Count of Severity Categories", "\n", "\n")
 MA_accidents |> 
     count(Severity) |> 
     mutate(perc = round(n / sum(n),3)) |> 
@@ -338,11 +344,10 @@ MA_accidents_2 <- MA_accidents_2 |>
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
 #| label: "ck-14"
+#| echo: false
 
-
+cat("First Five Rows of New Features", "\n", "\n")
 MA_accidents_2 |> 
     select(Year, Month, day_of_week, hour_of_day, day_type) |> 
     head()
@@ -359,11 +364,10 @@ Hour of day starts at 1:00 am (1) and ends at 12:00 am (24)
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-15"
 
-
+cat("Structure of New Features", "\n", "\n")
 MA_accidents_2 |> 
     select(Year, Month, day_of_week, hour_of_day, day_type) |> 
     glimpse()
@@ -421,10 +425,10 @@ MA_accidents_2 <- readRDS("MA_accidents_2.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-19"
 
+cat("Transformed Structure of New Features", "\n", "\n")
 MA_accidents_2 |> 
     select(Year, Month, day_of_week, day_type) |> 
     glimpse()
@@ -439,7 +443,7 @@ MA_accidents_2 |>
 #| code-summary: "Show Code"
 #| label: "ck-20"
 
-
+cat("Year Count", "\n")
 MA_accidents_2 |> 
     count(Year)
 
@@ -587,8 +591,8 @@ ma_accidents_22_2 <- ma_accidents_22 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-30"
 
 ma_accidents_16_21_2 |> 
@@ -605,7 +609,7 @@ ma_accidents_16_21_2 |>
 #| code-summary: "Show Code"
 #| label: "ck-31"
 
-
+cat("First Five Rows of Start Time and End Time","\n", "\n")
 ma_accidents_16_21_2 |> 
     select(Start_Time, End_Time) |> 
     head()
@@ -719,7 +723,7 @@ saveRDS(ma_accidents_16_21_2, "ma_accidents_16_21_2.rds")
 #| code-summary: "Show Code"
 #| label: "ck-36"
 
-
+cat("Accidenbt Duration", "\n", "\n")
 ma_accidents_16_21_2 |> select(accident_duration) |>  head()
 
 
@@ -751,6 +755,7 @@ ma_accidents_16_21_2 |> select(LATITUDE, LONGITUDE) |> head()
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
+#| eval: false
 #| include: false
 #| label: "ck-38"
 
@@ -1028,7 +1033,7 @@ long_lat <- readRDS("long_lat.rds")
 #| code-summary: "Show Code"
 #| label: "ck-44"
 
-
+cat("Longitide and Lattitude", "\n", "\n")
 long_lat |>  head()
 
 
@@ -1081,6 +1086,7 @@ census_geo <- readRDS("census_geo.rds")
 #| code-summary: "Show Code"
 #| label: "ck-48"
 
+cat("Census Code and GEOID", "\n", "\n")
 census_geo |> head()
 
 
@@ -1145,12 +1151,11 @@ ma_accidents_16_21_3 <- readRDS("ma_accidents_16_21_3.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-52"
 
 
-
+cat("*****Accident Dataset Summary*****", "\n", "\n")
 ma_accidents_16_21_3 |> 
     summary()
 
@@ -1230,7 +1235,7 @@ ma_accidents_6 <- readRDS("ma_accidents_6.rds")
 
 <br><br>
 
-The Wind_Speed.mph featues has 3,3263 missing values. This is a large number, thus we will drop this feature from our dataset.
+The Wind_Speed.mph featues has 3,363 missing values. This is a large number, thus we will drop this feature from our dataset.
 
 <br><br>
 
@@ -1276,7 +1281,7 @@ ma_accidents_7 <- readRDS("ma_accidents_7.rds")
 #| eval: false
 #| label: "ck-57"
 
-
+cat("*****Accident dataset 7 Summary*****","\n", "\n" )
 ma_accidents_7 |> 
     summary()
 
@@ -1321,11 +1326,10 @@ ma_accidents_8$accident_duration <- as.numeric(ma_accidents_8$accident_duration)
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-60"
 
-
+cat("County Count", "\n", "\n")
 ma_accidents_8 |> 
     count(County)
 
@@ -1409,8 +1413,8 @@ ma_accidents_16_21_5 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-64"
 
 ma_accidents_8 |> 
@@ -1466,8 +1470,8 @@ ma_accidents_8  |> select(accident_duration, Severity, Start_Time,End_Time, Year
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-68"
 
 
@@ -1483,9 +1487,9 @@ ma_accidents_8 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "SHow Code"
+#| echo: false
 
+cat("Accident Dataset - Temperature and GEOID Summary", "\n", "\n")
 ma_accidents_8 |> 
     select(Temperature.F., GEOID) |> 
     summary()
@@ -1648,7 +1652,7 @@ ma_accidents_9 <- readRDS("ma_accidents_9.rds")
 #| label: "ck-78"
 
 
-
+cat("******MA Accidents 9 - Factor Summary******","\n", "\n" )
 ma_accidents_9 |> 
     select_if(is.factor) |> 
     summary()
@@ -1682,7 +1686,7 @@ ma_accidents_9 |>
 #| label: "ck-80"
 
 
-
+cat("MA Accidents 9 - Wind Direction Count", "\n", "\n")
 ma_accidents_9 |> 
     count(Wind_Direction) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -1699,7 +1703,7 @@ ma_accidents_9 |>
 #| code-summary: "Show Code"
 #| label: "ck-81"
 
-
+cat("******Median Accident Duration by Wind Direction******", "\n", "\n")
  ma_accidents_9 |> 
     group_by(Wind_Direction) |> 
     summarise(median_accident_duration_by_wind_direction = median(accident_duration)) 
@@ -1711,8 +1715,8 @@ ma_accidents_9 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-82"
 
 
@@ -1794,15 +1798,17 @@ ma_accidents_10$road_category[grepl("\\b(Tunl|Tunnel)\\b", col_to_check, ignore.
 #| code-summary: "Show Code"
 #| label: "ck-85"
 
-
-ma_accidents_9 |> count(Weather_Condition)
+cat("MA Accidents 9 - Weather Condition Count", "\n", "\n")
+ma_accidents_9 |> 
+    count(Weather_Condition) |>
+    arrange(desc(n))
 
 
 ```
 
 <br><br>
 
-Next, we will reudce the numbre of Weawther_Condition categories through consolidation.
+Next, we will reducece the number of Weawther Condition categories through consolidation.
 
 <br><br>
 
@@ -1894,7 +1900,7 @@ ma_accidents_10 <- ma_accidents_10 |>
 
 <br><br>
 
-Next, we create a new feature hour_day_sextion. This will be done by binning an hour of day into specific periods of the day such as afternoon, night.
+Next, we create a new feature hour_day_section. This will be done by binning an hour of day into specific periods of the day such as afternoon, night.
 
 <br><br>
 
@@ -2000,7 +2006,7 @@ ma_accidents_10 <- readRDS("ma_accidents_10.rds")
 
 
 
-
+cat("MA Accidents 10 - Hour Day Section Count", "\n", "\n")
 ma_accidents_10 |> 
     count(hour_day_sections) |> 
     mutate(perc = round(n/sum(n),3)*100) |> 
@@ -2017,12 +2023,11 @@ We now have eight categories of different parts of the day.
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-97"
 
 
-
+cat("MA Accidentds 10 - Road Category Count", "\n", "\n")
 ma_accidents_10 |> 
     count(road_category)
 
@@ -2033,9 +2038,12 @@ ma_accidents_10 |>
 
 <br><br>
 
+
+We'll review the remaining categorical features by analyzing category counts. 
+
 ```{r}
-#| code-fold: true
-#| code_summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-98"
 
 
@@ -2050,8 +2058,8 @@ print(ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-100"
 
 
@@ -2069,13 +2077,12 @@ print(ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-102"
 
 
 
-
+cat("***No Exit Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(No_Exit) |> 
     mutate(perc = round(n/sum(n),4)) |> 
@@ -2093,7 +2100,7 @@ ma_accidents_10 |>
 #| label: "ck-103"
 
 
-
+cat("***Bump Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Bump) |> 
     mutate(perc = round(n/sum(n),4)) |> 
@@ -2106,12 +2113,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-104"
 
 
-
+cat("***Roundabout Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Roundabout) |> 
     mutate(perc = round(n/sum(n),4)) |> 
@@ -2124,13 +2130,12 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-105"
 
 
 
-
+cat("***Crossing Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Crossing) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2144,11 +2149,10 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-106"
 
-
+cat("***Railway Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Railway) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2161,12 +2165,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-107"
 
 
-
+cat("***Turning Loop Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Turning_Loop) |> 
     mutate(perc = round(n/sum(n),4)) |> 
@@ -2179,12 +2182,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-108"
 
 
-
+cat("***Give Way  Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Give_Way) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2197,12 +2199,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-110"
 
 
-
+cat("***Amenity Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Amenity) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2216,12 +2217,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-112"
 
 
-
+cat("***Junction Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Junction) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2235,12 +2235,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-114"
 
 
-
+cat("***Station Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Station) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2254,12 +2253,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-116"
 
 
-
+cat("***Stop Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Stop) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2271,13 +2269,12 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-118"
 
 
 
-
+cat("***Traffic Calming Count***", "\n", "\n")
 ma_accidents_10 |> 
     count(Traffic_Calming) |> 
     mutate(perc = round(n/sum(n),3)) |> 
@@ -2289,12 +2286,11 @@ ma_accidents_10 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-121"
 
 
-
+cat("Traffic Signal Count", "\n", "\n")
 ma_accidents_10 |> 
     count(Traffic_Signal) |> 
     mutate(perc = round(n/sum(n),2)) |> 
@@ -2353,11 +2349,10 @@ ma_accidents_11 <- readRDS("ma_accidents_11.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-126"
 
-
+cat("******MA Accidents 11 Structure******", "\n", "\n")
 ma_accidents_11|> 
     glimpse()
 
@@ -2417,11 +2412,10 @@ ma_county <- readRDS("ma_county.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-133"
 
-
+cat("MA County Structure", "\n", "\n")
 ma_county |> 
     glimpse()
 
@@ -2431,8 +2425,8 @@ ma_county |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-134"
 
 
@@ -2442,11 +2436,11 @@ ma_county |>
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-135"
 
 
@@ -2455,7 +2449,7 @@ print(ma_county |> select(NAME), n=14)
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2493,11 +2487,11 @@ ma_county_shape  <- readRDS("ma_county_shape.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-139"
 
 
@@ -2561,8 +2555,8 @@ ma_county_shape_2 <- readRDS("ma_county_shape_2.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-144"
 
 
@@ -2596,8 +2590,8 @@ census_county_urban <- readRDS("census_county_urban.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-147"
 
 
@@ -2609,8 +2603,8 @@ census_county_urban |> glimpse()
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-148"
 
 
@@ -2620,7 +2614,7 @@ census_county_urban |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2655,11 +2649,11 @@ ma_county_urban  <- readRDS("ma_county_urban.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-152"
 
 
@@ -2672,8 +2666,8 @@ ma_county_urban |> summary()
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-153"
 
 
@@ -2683,7 +2677,7 @@ print(ma_county_urban |> select(COUNTY_NAME), n=14 )
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2699,7 +2693,7 @@ ma_county_urban_2 <- ma_county_urban |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2729,7 +2723,7 @@ ma_county_urban_2 <- ma_county_urban_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -2757,8 +2751,8 @@ ma_county_urban_2 <- readRDS("ma_county_urban_2.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-159"
 
 
@@ -2767,11 +2761,11 @@ ma_county_urban_2 |> glimpse()
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-160"
 
 
@@ -2783,7 +2777,7 @@ print(ma_county_urban_2 |> select(COUNTYFP), n=14)
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2822,11 +2816,11 @@ ma_county_urban_3 <- readRDS("ma_county_urban_3.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-164"
 
 
@@ -2836,7 +2830,7 @@ print(ma_county_urban_3 |> select(county_house_density, county_pop_density),n=14
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2877,8 +2871,8 @@ county_geo  <- readRDS("county_geo.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-168"
 
 
@@ -2888,7 +2882,7 @@ county_geo |> glimpse()
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2904,7 +2898,7 @@ county_geo_2 <- county_geo |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -2946,11 +2940,10 @@ county_geo_2 <- readRDS("county_geo_2.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-173"
 
-
+cat("******County Dataset Structure******", "\n", "\n")
 county_geo_2 |> glimpse()
 
 
@@ -2959,11 +2952,10 @@ county_geo_2 |> glimpse()
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-174"
 
-
+cat("********County Data********", "\n", "\n")
 ma_county_urban |> 
     select(COUNTY_NAME, POPDEN_COU, POPPCT_URB, HOUDEN_COU, HOUDEN_URB,HOUDEN_RUR, HOUPCT_URB)
 
@@ -3009,11 +3001,11 @@ ma_tracts <- readRDS("ma_tracts.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-178"
 
 
@@ -3024,7 +3016,10 @@ ma_tracts
 
 <br><br>
 
-We will define the census tract variables we want to retrieve from the US Census American Communities Survey (acs). <br><br>
+We will define the census tract variables we want to retrieve from the US Census American Communities Survey (acs). 
+
+
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -3045,7 +3040,7 @@ variables_to_get <- c(
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -3092,12 +3087,11 @@ ma_tract_data <- readRDS("ma_tract_data.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-183"
 
 
-
+cat("*****MA Tract Data Structure*****", "\n", "\n")
 ma_tract_data |> 
     glimpse()
 
@@ -3107,8 +3101,8 @@ ma_tract_data |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-184"
 
 
@@ -3118,7 +3112,7 @@ ma_tract_data |> summary()
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -3133,7 +3127,7 @@ ma_tract_geometry <- ma_tract_data |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -3198,11 +3192,10 @@ ma_tract_cls <- readRDS("ma_tract_cls.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-191"
 
-
+cat("************MA Tract Data - First Ten Rows******", "\n", "\n")
 ma_tract_data |> 
     select(NAME) |> 
     head(10)
@@ -3309,12 +3302,11 @@ ma_tract_data_3  <- readRDS("ma_tract_data_3.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-199"
 
 
-
+cat("******Ma Tract Data 3 Summary******", "\n", "\n")
 ma_tract_data_3 |> summary()
 
 
@@ -3362,8 +3354,8 @@ ma_tract_data_4 |>
 <br><br> 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-202"
 
 
@@ -3410,7 +3402,7 @@ Certain tract variables we retrieved from ACS have missing values. We will repla
 
 
 
-
+cat("Tract Median Vehicles - Suffolk County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Suffolk County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3447,7 +3439,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| label: "ck-206"
 
 
-
+cat("Tract Median Vehicles - Bristol County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Bristol County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3483,7 +3475,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 
 
 
-
+cat("Tract Median Vehicles - Hampshire County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Hampshire County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3518,7 +3510,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| label: "ck-210"
 
 
-
+cat("ract Median Vehicles - Essex County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Essex County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3552,7 +3544,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| label: "ck-212"
 
 
-
+cat("Tract Median Vehicles - Middlesex County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Middlesex County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3585,7 +3577,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 
 
 
-
+cat("Tract Median Vehicles - Plymouth County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Plymouth County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3620,7 +3612,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 
 
 
-
+cat("Tract Median Vehicles - Worcester County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Worcester County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3654,7 +3646,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| label: "ck-218"
 
 
-
+cat("Tract Median Vehicles - Barnstable County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Barnstable County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3685,7 +3677,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| code-summary: "Show Code"
 #| label: "ck-220"
 
-
+cat("Tract Median Vehicles - Hampden County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Hampden County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3716,7 +3708,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| label: "ck-222"
 
 
-
+cat("Tract Median Vehicles - Berkshire County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Berkshire County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3748,7 +3740,7 @@ ma_tract_data_4 <- ma_tract_data_4 |>
 #| code-summary: "Show Code"
 #| label: "ck-224"
 
-
+cat("Tract Median Vehicles - Norfolk County", "\n", "\n")
 ma_tract_data_3 |> 
     filter(County == "Norfolk County") |> 
     filter(!is.na(total_vehicles_tractE)) |> 
@@ -3798,11 +3790,11 @@ ma_tract_data_4 <- readRDS("ma_tract_data_4.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-228"
 
 
@@ -3825,6 +3817,12 @@ ma_tract_data_5 <- ma_tract_data_4 |>
 
 ```
 
+<br><br>
+
+Nantucket and Dukes County will be removed
+
+<br><br>
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -3838,6 +3836,10 @@ ma_tract_data_5 <- ma_tract_data_4 |>
 
 
 ```
+
+<br><br>
+
+Missing Values will be removes from the data
 
 <br><br>
 
@@ -3880,14 +3882,14 @@ ma_tract_data_5 <- readRDS("ma_tract_data_5.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-234"
 
-ma_tract_data_5 |> count(County)
+cat("MA Tract Datas 5 - Count of Counties", "\n", "\n")
+ma_tract_data_5 |> count(County) |> st_drop_geometry()
 
 
 ```
@@ -3895,10 +3897,12 @@ ma_tract_data_5 |> count(County)
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-235"
 
+
+cat("******Tract Median Vehicles - Suffolk County******", "\n", "\n")
 ma_tract_data_5 |> 
     filter(is.na(total_vehicles_tractE)) |> 
     count(County)
@@ -3909,11 +3913,10 @@ ma_tract_data_5 |>
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-236"
 
-
+cat("******MA Tract Data 5 Summary******", "\n", "\n")
 ma_tract_data_5 |> 
     summary()
 
@@ -3954,7 +3957,7 @@ ma_tract_data_6 <- ma_tract_data_5 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -3971,7 +3974,7 @@ print(ma_tract_data_5 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -4026,14 +4029,14 @@ ma_tract_data_6 <- readRDS("ma_tract_data_6.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
+#| eval: false
 #| label: "ck-243"
 
 
 
 
-
+cat("******MA Tract Data 6 Structure******", "\n", "\n")
 ma_tract_data_6|> glimpse()
 
 
@@ -4043,8 +4046,8 @@ ma_tract_data_6|> glimpse()
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-244"
 
 
@@ -4054,7 +4057,7 @@ ma_tract_data_6 |> summary()
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -4096,12 +4099,11 @@ ma_tract_data_7 <- readRDS("ma_tract_data_7.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-248"
 
 
-
+cat("******MA Tract Data 7 Structure******", "\n", "\n")
 ma_tract_data_7|> 
     glimpse()
 
@@ -6875,7 +6877,7 @@ tract_accident_count <- readRDS("tract_accident_count.rds")
 
 
 
-
+cat("Top Twenty Census Tracts - Accident Count", "\n", "\n")
 tract_accident_count |> 
     slice_max(tract_accident_count, n=20) 
 
@@ -6955,7 +6957,7 @@ ma_accidents_16_21_10 <- readRDS("ma_accidents_16_21_10.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -7035,7 +7037,7 @@ ma_tract_accident <- readRDS("ma_tract_accident.rds")
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -7057,8 +7059,8 @@ ma_tract_accident |>
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-353"
 
 
@@ -7080,10 +7082,11 @@ ma_tract_accident |>
 
 
 
-
+cat("Total Housholds Missinfg Values by County", "\n", "\n")
 ma_tract_accident |> 
     filter(is.na(total_households_tractE)) |> 
-    count(GEOID)
+    count(GEOID) |> 
+    st_drop_geometry()
 
 
 ```
@@ -7155,7 +7158,7 @@ ma_tract_accident_2 <- readRDS("ma_tract_accident_2.rds")
 #| code-summary: "Show Code"
 #| label: "ck-359"
 
-
+cat("******Summary for Day of Week and Type Day******", "\n", "\n")
 ma_tract_accident_2 |> 
     select(day_of_week, day_type) |> 
     summary()
@@ -7179,6 +7182,8 @@ NAs in day_of_week will be removed from the dataset.
 
 ma_tract_accident_3 <- ma_tract_accident_2 |> 
     filter(!is.na(day_of_week))
+
+
 ```
 
 ```{r}
@@ -7203,14 +7208,15 @@ ma_tract_accident_3 <- readRDS("ma_tract_accident_3.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
+#| echo: false
 #| label: "ck-363"
 
+cat("******Missing Value Check******", "\n", "\n")
 ma_tract_accident_3 |> 
     select(day_of_week, day_type) |> 
-    summary()
+    st_drop_geometry() |> 
+    summary() 
+    
 
 
 ```
@@ -7237,6 +7243,8 @@ ma_tract_cls <- st_crs(ma_tract_accident_3)
 #| code-summary: "Show Code"
 #| label: "ck-365"
 
+
+cat("******MA Tract Accident 3 CRS", "\n", "\n")
 ma_tract_cls$input
 
 
@@ -7304,7 +7312,7 @@ ma_tract_cls_2 <- st_crs(ma_census4326)
 #| code-summary: "Show Code"
 #| label: "ck-370"
 
-
+cat("******ma_census4326 CRS", "\n", "\n")
 ma_tract_cls_2$input
 
 
@@ -7571,9 +7579,8 @@ census_tract_df <- readRDS("census_tract_df.rds")
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
 #| eval: false
+#| echo: false
 #| label: "ck-388"
 
 
@@ -7585,8 +7592,8 @@ census_tract_df |>
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-389"
 
 
@@ -7596,8 +7603,8 @@ census_tract_df  |> filter(is.na(total_population_tractE))  |> count(GEOID)
 ```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| eval: false
+#| echo: false
 #| label: "ck-390"
 
 
@@ -7949,13 +7956,12 @@ census_poi_df <- readRDS("census_poi_df.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-414"
 
 
 
-
+cat("******Census POI DF Summary******", "\n", "\n")
 census_poi_df |> summary()
 
 
@@ -8066,7 +8072,11 @@ census_tract_df_2 |>
 
 ## Train/Test Split
 
+<br><br>
+
 ### Linear and Linear Mized Effect Split
+
+<br><vr>
 
 ```{r}
 #| code-fold: true
@@ -8080,7 +8090,7 @@ census_tract_df_2 <- census_tract_df_2 |>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| code-fold: true
@@ -8136,6 +8146,8 @@ print(acci_census_df)
 
 ### Poisson Split
 
+<br><br>
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -8147,6 +8159,8 @@ acci_census_df_2 <- initial_split(census_poi_df_2, prop = 0.80)
 
 
 ```
+
+<br><br>
 
 ```{r}
 #| echo: false
@@ -8207,6 +8221,8 @@ train_census_data  <- readRDS("train_census_data.rds")
 
 ```
 
+<br><br>
+
 ```{r}
 #| echo: false
 #| label: "ck-432"
@@ -8253,6 +8269,8 @@ test_census_data <- readRDS("test_census_data.rds")
 
 ```
 
+<br><br>
+
 ```{r}
 #| echo: false
 #| label: "ck-436"
@@ -8283,11 +8301,11 @@ test_census_data$Exists <- test_census_data$GEOID %in% train_census_data$GEOID
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+
+#| echo: false
 #| label: "ck-438"
 
-
+cat("Test Census Data - Tracts Exist in Training Data", "\n", "\n")
 test_census_data |> 
     count(Exists)
 
@@ -8295,7 +8313,11 @@ test_census_data |>
 
 ```
 
+<br><br>
+
 Our results show 40 FALSE counts, meaning these census tracts from our testing data are not in our training data. We’ll drop these rows from the testing data.
+
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -8308,17 +8330,24 @@ test_census_data_clean <- test_census_data |>
 
 ```
 
+<br><br>
+
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 #| label: "ck-440"
 
-
+cat("Test Census Data Clean - Tracts Exist in Training Data", "\n", "\n")
 test_census_data_clean |> 
     count(Exists)
 
 
 ```
+
+<br><br>
+
+All census tracts in our testing data are in the training data.
+
+<br><br>
 
 ```{r}
 #| code-fold: true
@@ -8403,7 +8432,7 @@ test_census_data_2 <- testing(acci_census_df_2)
 
 ```
 
-All census tracts in our testing data are in the training data.
+
 
 ```{r}
 #| echo: false
@@ -8449,7 +8478,7 @@ test_census_data_2$Exists <- test_census_data_2$GEOID %in% train_census_data_2$G
 #| code-fold: true
 #| code-summary: "Show Code"
 
-
+cat("Test Census Data 2 - Tracts Exist in Training Data", "\n", "\n")
 test_census_data_2 |> 
     count(Exists)
 
@@ -9321,9 +9350,8 @@ brms_model <- readRDS("brms_model.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
 #| eval: false
+#| echo: false
 
 
 round(summary(brms_model)$spec_pars, 2)
@@ -9970,8 +9998,7 @@ map_sf_r <- readRDS("map_sf_r.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code:"
+#| echo: false
 
 cat("*********First Five Rows of map_sf_r*********", "\n", "\n")
 map_sf_r |> head()
@@ -10021,8 +10048,7 @@ map_analysis_r <- readRDS("map_analysis_r.rds")
 <br><br>
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+#| echo: false
 
 cat("*********First Five Rows of map_analysis_r*********", "\n", "\n")
 map_analysis_r |> head()
@@ -10983,63 +11009,44 @@ colNames <- c("ID", "GEOID", "City", "Street", "County", "Type Day", "Month", "R
 
 ```
 
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
 
-my.options <- list(autoWidth = FALSE,
-                   scrollX=TRUE,
-                   searching=TRUE,
-                   ordering=TRUE,
-                   lengthChange=TRUE,
-                   rownames=TRUE,
-                   lengthMenu= c(10,20,50,100),
-                   pageLength = 10,                   
-                   paging=TRUE,
-                   columnDefs = list(list(className = "dt-center", targets = "_all")),
-                   info=TRUE),
-                   initComplete = JS(
-                    "function(settings, json) {",
-                    "  this.api().columns.adjust();",
-                    "}"
-                   )
-                   )
 
-
-```
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
 #| eval: false
-
 
 
 
 my.options <- list(
-  autoWidth    = FALSE,  # Prevents header/body width drift when scrollX = TRUE
-  scrollX      = TRUE,
-  searching    = TRUE,
-  ordering     = TRUE,
-  lengthChange = TRUE,
-  lengthMenu   = c(10, 20, 50, 100),
-  pageLength   = 10,
-  paging       = TRUE,
-  columnDefs   = list(list(className = "dt-center", targets = "_all")),
-  info         = TRUE,
-  # Forces filter boxes, headers, and body cells to snap into alignment on load
-  initComplete = JS(
-    "function(settings, json) {",
-    "  this.api().columns.adjust();",
-    "}"
-  )
+    autoWidth = FALSE,
+    scrollX = TRUE,
+    searching = TRUE,
+    ordering = TRUE,
+    lengthChange = TRUE,
+    lengthMenu = c(10,20,50,100),
+    pageLength = 10,
+    paging = TRUE,
+    columnDefs = list(list(className = "dt-center", targets = "_all")),
+    info = TRUE,
+    initComplete = JS(
+        "function(settings, json) {",
+        "  this.api().columns.adjust();",
+        "}"
+    )
 )
 
 
 
+
+
+
+
 ```
+
+
 
 ```{r}
 #| code-fold: true
@@ -12835,6 +12842,8 @@ round(icar_fixed_ess,0)
 
 
 ```{r}
+#| eval: false
+#| echo: false
 
 icar_random_ess <- summary(brms_poisson_3)$random$GEOID
 
@@ -12843,6 +12852,8 @@ icar_random_ess <- summary(brms_poisson_3)$random$GEOID
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 icar_random_ess <- icar_random_ess |> 
@@ -12851,28 +12862,7 @@ icar_random_ess <- icar_random_ess |>
 
 ```
 
-```{r}
 
-
-
-
-```
-
-```{r}
-
-
-
-
-
-```
-
-
-```{r}
-
-icar_random_ess
-
-
-```
 
 
 <br><br>
@@ -12997,7 +12987,9 @@ count_model_compare
 
 The icar model's shape estimate of 15.87 is only margionally larger than the negative binomial model's 15.84.  
 
-The results from our model comparison shows the model on the top row (icar model) as our best-performing reference model by point estimate.  The icar model has a slighlly higher expected Log predictive density (4.2 log-likelhood units better our-of-sample fit across the dataset).   Recall that the negative binomial model had a Moran's I of 0.35, which means it vilotes spatial independence.  As such, we will choose the ICAR model for our final count model as it captures the true depdendence structure, borrows strnegth across neighboring census tracts, and prevents noisy estimates in low count census tracts. 
+The results from our model comparison shows the model on the top row (icar model) as our best-performing reference model by point estimate.  The icar model has a slighlly higher expected Log predictive density (4.2 log-likelhood units better our-of-sample fit across the dataset). The elpd_diff of -4.2 is the minimum we would consider an improvement in our model.  However, the standard error (se_diff) is 10.0 which means the difference is only about less than half (0.42) standard errors from zero.  Generally, standard errors at least 2-4 to be meaningful.  Since the standard error is less than 1, we can think of the difference between models as less reliable. 
+
+Since there was also only a small difference of our models 'Shape' estimate, we will defer to the Moran's I test. Recall that the negative binomial model had a Moran's I of 0.35, which means it violates spatial independence.  As such, we will choose the ICAR model for our final count model as it captures the true dependence structure, borrows strength across neighboring census tracts, and prevents noisy estimates in low count census tracts. 
 
 <br><br>
 
@@ -13071,7 +13063,7 @@ round(irr_table_3, 2)
 
 <br><br>
 
-Because we performed exponentiation on the credible intervals they’re interpreted differently than we have in our previous models.  On the log scale, no effect is 0.0.  Once exponentiated, no effect becomes 1.0.  So, if the lower and upper credible intervals exclude 1, there  is strong posterior evidence of a real multiplicative shift of accident rates.  If the interval includes 1.0, the effect is no different than from the baseline. This is the same as zero appearing in confidence intervals.  From our coefficient table we can exclude temp_z, Month2, Month5, Month6, Month7 and Month8 as all have intervals that include 1.0. 
+Because we performed exponentiation on the credible intervals they’re interpreted differently than we have in our previous models.  On the log scale, no effect is 0.0.  Once exponentiated, 'no effect' becomes 1.0.  So, if the lower and upper credible intervals exclude 1, there  is strong posterior evidence of a real multiplicative shift of accident rates.  If the interval includes 1.0, the effect is no different than from the baseline. This is the same as zero appearing in confidence intervals.  From our coefficient table we can exclude temp_z, Month2, Month5, Month6, Month7 and Month8 as all have intervals that include 1.0. 
 <br>
 After controlling for residential population and local spatial effects, the following coefficient estimates are: 
 Month3 (March) – Accident rates drop by 15% relative to the reference month of January. 
