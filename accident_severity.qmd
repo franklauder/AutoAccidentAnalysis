@@ -13382,49 +13382,41 @@ spatial_risk_df |> tail()
 
 <br><br>
 
+
+
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
 
+tract_spatial_risk_plt <- ggplot(spatial_risk_df, aes(x = rank, y = spatial_RR, color = significance))+
+    geom_hline(yintercept = 1, linetype = "dashed", color = "black", linewidth = 0.6) +
+    geom_linerange(aes(ymin = spatial_RR_lower, ymax = spatial_RR_upper),
+                    alpha = 0.35, linewidth = 0.3) +
+    geom_point(size = 0.5, alpha = 0.7) +
+    scale_y_log10(
+        breaks = c(0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0),
+        labels = c("0.1x", "0.25x", "0.5x", "1.0x", "2.0x", "4.0x", "8.0x")
+    ) +
+    scale_color_manual(
+        values = c(
+            "Significantly Lower Risk" = "#2166ac",
+            "Average Risk" = "grey60",
+            "Significantly Higher Risk" = "#b2182b"
 
-
-
-tract_spatial_risk_plt <- ggplot(spatial_risk_df, aes(x = rank, y = spatial_RR, color = significance)) +
-  # Null reference line at RR = 1.0
-  geom_hline(yintercept = 1, linetype = "dashed", color = "black", linewidth = 0.6) +
-  # 95% Credible interval error bars
-  geom_linerange(aes(ymin = spatial_RR_lower, ymax = spatial_RR_upper), 
-                 alpha = 0.35, linewidth = 0.3) +
-  # Posterior median/mean point estimate
-  geom_point(size = 0.5, alpha = 0.7) +
-  scale_y_log10(
-    breaks = c(0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0),
-    labels = c("0.1x", "0.25x", "0.5x", "1.0x", "2.0x", "4.0x", "8.0x")
-  ) +
-  scale_color_manual(
-    values = c(
-      "Significantly Lower Risk"  = "#2166ac", # Cool Blue
-      "Average Risk"              = "grey60",  # Neutral Gray
-      "Significantly Higher Risk" = "#b2182b"  # Crimson Red
-    ),
-    name = "Tract Classification"
-  ) +
-  labs(
-    title = "Statewide Census Tract Spatial Risk (ICAR Model)",
-    subtitle = "Rank-ordered tract rate ratios (RR) with 95% Credible Intervals",
-    x = "Census Tract Rank (Lowest to Highest Risk)",
-    y = "Spatial Rate Multiplier (vs Statewide Mean, log scale)"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "top",
-    panel.grid.minor = element_blank(),
-    plot.title = element_text(face = "bold", size = 13),
-    plot.subtitle = element_text(color = "grey40", size = 10)
-  )
-
+        ),
+        name = "Tract Classification0"
+    ) +
+    labs(
+        title = "Statewide Census Tract Spatial Risk (ICAR Model)",
+        subtitle = "Rank-ordered tract rate ratios (RR) with 95% Credible Intervals",
+        x = "Census Tract Rank (Lowest to Highest Risk)",
+        y = "Spatial Ratio Multiplier (vs Statewide Mean, log scale)"
+    ) +
+    theme_minimal(base_size = 12) +
+    theme(
+        legend.position = "top",
+        panel.grid.minor = element_blank(),
+        plot.title = element_text(color = "grey40", size = 10)
+    )
 
 
 ```
