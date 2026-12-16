@@ -14858,7 +14858,7 @@ cat("Mean CRPS Test/Train Ratio; ", round(crps_ratio,2), "\n")
 
 <br><br>
 
-The low CRPS values (< 0.5 on both train and test sets) reflect strong concentration of the predictive mass around the observed accident counts. The ratio of 1.11 (11% increase in test from training), means the distributional scoring remains tightly aligned.
+The low CRPS values (< 0.5 on both train and test sets) reflect strong clustering of the predictive counts around the observed accident counts. The ratio of 1.11 (11% increase in test from training), means the distributional scoring remains closely aligned.
 
 <br><br>
 
@@ -15050,7 +15050,7 @@ print(top_overpredicted, n=20)
 
 <br><br>
 
-These are census tracts where the model expected high accidents due to neighbor spillover or population size, but actual test accidents remained low.
+These are census tracts in which  the model expected high accidents due to neighbor spillover or population size, but actual test accidents remained low.
 
 <br><br>
 
@@ -15210,7 +15210,7 @@ map_test_errors_4326 <- map_test_errors_4326|>
 
 ```
 
-<br><br>
+
 
 ```{r}
 #| echo: false
@@ -15304,6 +15304,9 @@ pal<-colorBin(palette="RdYlBu",
 
 
 
+
+
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -15311,13 +15314,14 @@ pal<-colorBin(palette="RdYlBu",
 
 
 labels_car <- sprintf(
-  "<strong>Tract GEOID:</strong> %s<br/>
-   <strong>Total Actual Accidents:</strong> %s<br/>
-   <strong>Total Predicted Accidents:</strong> %s",
-  map_test_errors_4326$GEOID,
-  map_test_errors_4326$total_actual,
-  map_test_errors_4326$total_predicted
-) %>% lapply(htmltools::HTML)
+    "<strong>Tract GEOID:</strong> %s<br/>
+     <strong>Total Actual Accidents:</strong> %s<br/>
+     <strong>Total Predicted Accidents:</strong> %s",
+    map_test_errors_4326$GEOID,
+    map_test_errors_4326$total_actual,
+    )|> lapply(htmltools::HTML)
+
+
 
 
 
