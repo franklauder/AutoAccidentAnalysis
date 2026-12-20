@@ -10491,10 +10491,12 @@ brms_model_cat_plot_top_100 <- readRDS("brms_model_cat_plot_top_100.rds")
 #| include: false
 #| eval: false
 
-brms_count <- brms_model_2 %>%
-  spread_draws(r_GEOID[GEOID, Intercept]) %>%
-  median_qi(.width = 0.95) %>%
-  slice_max(order_by = abs(r_GEOID), n = 100)
+brms_count <- brms_model_2 |> 
+  spread_draws(r_GEOID[GEOID, Intercept]) |> 
+  filter(Intercept == "Intercept") |> 
+  mutate(r_GEOID = exp(r_GEOID))
+  #median_qi(.width = 0.95) #%>%
+  #slice_max(order_by = abs(r_GEOID), n = 100)
 
 
 ```
@@ -10560,89 +10562,87 @@ We’ll create two maps, one for extreme lower census tracts and one for extreme
 
 <br><br>
 
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
-
-bins<-c(0,50,500,1000,2000,3000,4000,6000,7000,8000,9500,Inf)
-
-```
-
 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
-pal<-colorBin(palette="RdYlBu",
-            domain=ma_census4326$total_population_tractE,bins=bins)
+
+extreme_tract_map_high <- ma_accidents_10 |> 
+    filter(GEOID %in% c("25021418004", "25001011802", "25017321500", "25005644200", "25005630202","25017315403", "25021421200","25017373902", "25023520100", "25023507101", "25001010206", "25025140300", "25023502101", "25025051000","25025110105", "25023511702", "25009262100", "25009254402", "25017383600", "25017320102"))
 
 
 
 ```
 
-
-
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
 
-
-
-mytext <- paste(
-  "County: ", ma_census4326$County,"<br/>",
-  "Census Tract: ", ma_census4326$GEOID, "<br/>", 
-  "Census Tract Accident Count: ", ma_census4326$tract_accident_count,"<br/>",
-    sep="") %>%
-  lapply(htmltools::HTML)
+extreme_tract_map_high <- extreme_tract_map_high |> 
+    select(ID, GEOID, City, Street, day_type, Month, road_category, hour_day_sections, LATITUDE, LONGITUDE)
 
 
 ```
 
+```{r}
 
+
+extreme_tract_map_high$duration_extreme_effect = "higher"
+
+
+
+```
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
+
+
+extreme_tract_map_low <- ma_accidents_10 |> 
+    filter(GEOID %in% c("25017320105","25021419700","25009254401", "25021419800", "25013802101","25017350105", "25009252101", "25025081001", "25009268200", "25021411200", "25025170301", 
+                                              "25027732500", "25027710200","25017337300", "25017368400", "25005614102", "25027744103", "25017374800", "25017321400", "5017383700", "25027737300","25005631101", "25021403100","25025050901", "25017320106", "25025010802", "25017367200", "25025000806", "25025020305","25023501204", "25017358600", "25025100700", "25025090100", "25021416400"))
+
+
+```
+
+```{r}
+
+
+
+extreme_tract_map_low <- extreme_tract_map_low |> 
+    select(ID, GEOID, City, Street, day_type, Month, road_category, hour_day_sections, LATITUDE, LONGITUDE)
+
+
+```
+
+```{r}
+
+
+extreme_tract_map_low$duration_extreme_effect = "lower"
+
+
+```
+
+```{r}
+
+
+extreme_tract_map_combined <- rbind(extreme_tract_map_high, extreme_tract_map_low)
+
+
+```
+
+```{r}
+
+
+extreme_tract_map_combined <- extreme_tract_map_combined |> 
+    mutate(ID = as.factor(ID), GEOID = as.factor(GEOID), City = as.factor(City), Street = as.factor(Street), road_category = as.factor(road_category), duration_extreme_effect = as.factor(duration_extreme_effect))
+
+
+```
+
+```{r}
 #| eval: false
+#| echo: false
 
 
-
-
-
-
-map_population_extreme_tract_high <- ma_census4326 |> leaflet(options = leafletOptions(minZoom = 9.4, maxZoom = 18)) |> 
-  addProviderTiles(providers$Esri.WorldStreetMap) |> 
-  setView(lng = -071.9402820, lat = 42.3116934, zoom = 10) |> 
-  addPolygons(
- fillColor=~pal(total_population_tractE),
- weight=2,
- opacity=0.5,
- color= "white",
- label=~mytext,
- dashArray = "3",
- fillOpacity=0.05,
- highlightOptions = highlightOptions(
-    weight = 5,
-    color = "#666",
-    dashArray = "",
-    fillOpacity = 0.5,
-    bringToFront = FALSE)) |> 
- addMarkers(
-    data = subset(ma_census4326, GEOID %in% c("25021418004", "25001011802", "25017321500", "25005644200", "25005630202","25017315403", "25021421200","25017373902", "25023520100", "25023507101", "25001010206", "25025140300", "25023502101", "25025051000","25025110105", "25023511702", "25009262100", "25009254402", "25017383600", "25017320102")),
-    lng = ~LONGITUDE,
-    lat = ~LATITUDE,
-    popup = ~paste("Accident ID: ", ID,
-                   "<br>Road Category: ", road_category,
-                   "<br>Street: ", Street, 
-                   "<br>City: ", City)
-  )
-
-
+saveRDS(extreme_tract_map_combined, "extreme_tract_map_combined.rds")
 
 
 ```
@@ -10651,10 +10651,35 @@ map_population_extreme_tract_high <- ma_census4326 |> leaflet(options = leafletO
 
 ```{r}
 #| echo: false
-#| include: false
-#| eval: false
 
-saveRDS(map_population_extreme_tract_high, "map_population_extreme_tract_high.rds")
+
+extreme_tract_map_combined <- readRDS("extreme_tract_map_combined.rds")
+
+
+```
+
+```{r}
+
+duration_tract_effects <- ranef(brms_model_2)$GEOID[, , "Intercept"] |> 
+    as.data.frame() |> 
+    rownames_to_column("GEOID") |> 
+    mutate(
+        GEOID = str_pad(as.character(GEOID), width = 11, side = "left", pad = "0"),
+        duration_mult = exp(Estimate),
+        duration_mult_lower = exp(Q2.5),
+        duration_mult_upper = exp(Q97.5)
+    )
+
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(duration_tract_effects,"duration_tract_effects.rds")
 
 
 ```
@@ -10664,7 +10689,337 @@ saveRDS(map_population_extreme_tract_high, "map_population_extreme_tract_high.rd
 
 
 
-map_population_extreme_tract_high <- readRDS("map_population_extreme_tract_high.rds")
+duration_tract_effects  <- readRDS("duration_tract_effects.rds")
+
+
+```
+
+
+```{r}
+
+
+common_geoids_r <- sort(intersect(unique(boundaries_clean$GEOID), unique(scaled_census_train$GEOID)))
+
+
+```
+
+
+```{r}
+
+
+
+
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+
+map_statewide_r <- boundaries_clean |> 
+    filter(GEOID %in% common_geoids_r) |> 
+    arrange(GEOID)
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+nb_statewide_r <- poly2nb(map_statewide_r, queen = TRUE)
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+
+```{r}
+
+
+
+islands_r <- which(card(nb_statewide_r) == 0)
+
+
+```
+
+```{r}
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+
+
+if (length(islands_r) > 0) {
+    island_geoids_r <- map_statewide_r$GEOID[islands_r]
+    cat("Dropping", length(islands_r), "island tract(s) with 0 neighbors:\n", paste(island_geoids_r, collapse = ", "), "\n")
+
+    map_statewide_r <- map_statewide_r[-islands_r, ]
+
+    nb_statewide_r <- poly2nb(map_statewide_r, queen = TRUE)
+
+}
+
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+
+
+comp_r <- n.comp.nb(nb_statewide_r)
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+
+W_bin_r <- nb2mat(nb_statewide_r, style = "B", zero.policy = TRUE)
+
+
+```
+
+```{r}
+
+
+
+rownames(W_bin_r) <- map_statewide_r$GEOID
+
+colnames(W_bin_r) <- map_statewide_r$GEOID
+
+
+```
+
+```{r}
+
+
+
+
+```
+
+```{r}
+
+
+
+
+
+```
+
+```{r}
+
+
+
+main_component_id_r <- which.max(table(comp_r$comp.id))
+mainland_indices_r <- which(comp_r$comp.id == main_component_id_r)
+
+map_mainland_r <- map_statewide_r[mainland_indices_r, ]
+nb_mainland_r  <- poly2nb(map_mainland_r, queen = TRUE)
+W_mainland_r   <- nb2mat(nb_mainland_r, style = "B")
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(map_mainland_r, "map_mainland_r.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+map_mainland_r <- readRDS("map_mainland_r.rds")
+
+
+
+```
+
+```{r}
+
+
+
+map_duration <- map_mainland_r |> 
+    left_join(duration_tract_effects, by = "GEOID")
+
+
+```
+
+
+```{r}
+
+
+map_duration_lf <- map_duration |> 
+    filter(is.finite(duration_mult)) |> 
+    st_transform(4326)
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(map_duration_lf, "map_duration_lf.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+map_duration_lf <- readRDS("map_duration_lf.rds")
+
+
+
+```
+
+```{r}
+
+
+
+ma_duration_stcrs_lf <- st_crs(map_duration_lf)
+
+
+```
+
+```{r}
+
+
+ma_duration_stcrs_lf$input
+
+
+
+```
+
+```{r}
+
+
+max_val_dur <- max(abs(log(map_duration_lf$duration_mult)), na.rm = TRUE)
+
+
+
+```
+
+
+```{r}
+
+
+pal_dur <- colorNumeric(
+    palette = "RdYlBu",
+    domain = c(-max_val_dur, max_val_dur),
+    reverse = TRUE
+)
+
+
+```
+
+
+```{r}
+
+
+
+dur_labels <- sprintf(
+    "<strong>Tract GEOID:</strong> %s<br/>
+     <strong>Duration Multiplier:<strong> %.2fx<br/>
+     <strong>95%% CrI:<strong> [%.2fx, %.2fx]",
+    map_duration_lf$GEOID,
+    map_duration_lf$duration_mult,
+    map_duration_lf$duration_mult_lower,
+    map_duration_lf$duration_mult_upper
+) |> lapply(HTML)
+
 
 
 ```
@@ -10675,44 +11030,74 @@ map_population_extreme_tract_high <- readRDS("map_population_extreme_tract_high.
 #| eval: false
 
 
-tract_map_extreme_higher_plt <- map_population_extreme_tract_high %>% 
-  addLegend(pal = pal, values = ~total_population_tractE, opacity = 0.6, title = "Massachusetts Census Tracts Population",
-  position = "bottomright")
+accident_duration_map <- map_duration_lf |> leaflet(options = leafletOptions(minZoom = 9.4, maxZoom = 18)) |> 
+    addProviderTiles(providers$Esri.WorldStreetMap) |> 
+    setView(lng = -071.9402820, lat = 42.3116934, zoom = 10) |> 
+    addPolygons(
+        fillColor = ~pal_dur(log(duration_mult)),
+        weight = 0.5,
+        opacity = 1,
+        color = "white",
+        fillOpacity = 0.75,
+        highlightOptions = highlightOptions(weight = 2, color = "#222222", bringToFront = TRUE),
+        label = dur_labels
+
+    ) |> 
+    addMarkers(
+        data = extreme_tract_map_combined,
+        lng = ~LONGITUDE,
+        lat = ~LATITUDE,
+        popup = ~paste("Accident ID: ", ID,
+                   "<br>City: ", City,
+                   "<br>Road Type: ", road_category,
+                   "<br>Road: ", Street,
+                   "<brt>Extreme Effect: ", duration_extreme_effect)
+    ) |>   
+        addLegend(
+            pal = pal_dur,
+            values = c(-max_val_dur, max_val_dur),
+            opacity = 0.75,
+            title = "Duration Multiplier",
+            position = "bottomright"
+        )
+
+
 
 
 ```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(accident_duration_map, "accident_duration_map.rds")
+
+
+```
+
+
+```{r}
+#| echo: false
+
+
+
+accident_duration_map <- readRDS("accident_duration_map.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+accident_duration_map
+
+
+```
+
+
 
 <br><br>
 
-```{r}
-#| echo: false
-#| include: false
-#| eval: false
-
-
-
-saveRDS(tract_map_extreme_higher_plt , "tract_map_extreme_higher_plt.rds")
-
-```
-
-```{r}
-#| echo: false
-
-
-tract_map_extreme_higher_plt  <- readRDS("tract_map_extreme_higher_plt.rds")
-
-
-```
-
-```{r}
-#| echo: false
-#| fig-cap: Extreme Census Tracts (Longer Accident Duration)
-#| fig-height: 16
-#| fig-width: 16
-
-tract_map_extreme_higher_plt 
-
-```
 
 <br><br>
 
@@ -10720,120 +11105,14 @@ Our first map includes census tracts that influence accident duration towards th
 
 <br><br>
 
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
 
 
 
-map_population_extreme_tract_lower <- ma_census4326 |> leaflet(options = leafletOptions(minZoom = 9.4, maxZoom = 18)) |> 
-  addProviderTiles(providers$Esri.WorldStreetMap) |> 
-  setView(lng = -071.9402820, lat = 42.3116934, zoom = 10) |> 
-  addPolygons(
- fillColor=~pal(total_population_tractE),
- weight=2,
- opacity=0.5,
- color= "white",
- label=~mytext,
- dashArray = "3",
- fillOpacity=0.05,
- highlightOptions = highlightOptions(
-    weight = 5,
-    color = "#666",
-    dashArray = "",
-    fillOpacity = 0.5,
-    bringToFront = FALSE)) |> 
- addMarkers(
-    data = subset(ma_census4326, GEOID %in% c("25017320105","25021419700","25009254401", "25021419800", "25013802101","25017350105", "25009252101", "25025081001", "25009268200", "25021411200", "25025170301", 
-                                              "25027732500", "25027710200","25017337300", "25017368400", "25005614102", "25027744103", "25017374800", "25017321400", "5017383700", "25027737300","25005631101", "25021403100","25025050901", "25017320106", "25025010802", "25017367200", "25025000806", "25025020305","25023501204", "25017358600", "25025100700", "25025090100", "25021416400")),
-    lng = ~LONGITUDE,
-    lat = ~LATITUDE,
-    popup = ~paste("Accident ID: ", ID,
-                   "<br>Road Category: ", road_category,
-                   "<br>Street: ", Street,
-                   "<br>City: ", City)
-  )
-     
 
 
 
 
-```
-
-
-
-```{r}
-#| echo: false
-#| include: false
-#| eval: false
-
-saveRDS(map_population_extreme_tract_lower , "map_population_extreme_tract_lower.rds")
-
-
-
-```
-
-```{r}
-#| echo: false
-
-map_population_extreme_tract_lower  <- readRDS("map_population_extreme_tract_lower.rds")
-
-
-
-```
-
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
-
-
-
-tract_map_extreme_lower_plt <- map_population_extreme_tract_lower %>% 
-  addLegend(pal = pal, values = ~total_population_tractE, opacity = 0.6, title = "Massachusetts Census Tract Population",
-  position = "bottomright")
-
-
-```
-
-<br><br>
-
-<br><br>
-
-```{r}
-#| echo: false
-#| include: false
-#| eval: false
-
-
-saveRDS(tract_map_extreme_lower_plt, "tract_map_extreme_lower_plt.rds")
-
-```
-
-```{r}
-#| echo: false
-
-
-tract_map_extreme_lower_plt <- readRDS("tract_map_extreme_lower_plt.rds")
-
-
-
-```
-
-```{r}
-#| echo: false
-#| fig-cap: Extreme Census Tracts (Shorter Accident Duration)
-#| fig-height: 16
-#| fig-width: 16
-
-
-tract_map_extreme_lower_plt
-
-
-
-```
 
 <br><br>
 
