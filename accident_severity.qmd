@@ -10565,6 +10565,8 @@ We’ll create two maps, one for extreme lower census tracts and one for extreme
 
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_high <- ma_accidents_10 |> 
@@ -10575,6 +10577,8 @@ extreme_tract_map_high <- ma_accidents_10 |>
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_high <- extreme_tract_map_high |> 
@@ -10584,6 +10588,8 @@ extreme_tract_map_high <- extreme_tract_map_high |>
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_high$duration_extreme_effect = "higher"
@@ -10593,6 +10599,8 @@ extreme_tract_map_high$duration_extreme_effect = "higher"
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_low <- ma_accidents_10 |> 
@@ -10603,6 +10611,8 @@ extreme_tract_map_low <- ma_accidents_10 |>
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 
@@ -10613,6 +10623,8 @@ extreme_tract_map_low <- extreme_tract_map_low |>
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_low$duration_extreme_effect = "lower"
@@ -10621,6 +10633,8 @@ extreme_tract_map_low$duration_extreme_effect = "lower"
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_combined <- rbind(extreme_tract_map_high, extreme_tract_map_low)
@@ -10629,6 +10643,8 @@ extreme_tract_map_combined <- rbind(extreme_tract_map_high, extreme_tract_map_lo
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 extreme_tract_map_combined <- extreme_tract_map_combined |> 
@@ -10659,6 +10675,9 @@ extreme_tract_map_combined <- readRDS("extreme_tract_map_combined.rds")
 ```
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 duration_tract_effects <- ranef(brms_model_2)$GEOID[, , "Intercept"] |> 
     as.data.frame() |> 
@@ -10696,6 +10715,9 @@ duration_tract_effects  <- readRDS("duration_tract_effects.rds")
 
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 common_geoids_r <- sort(intersect(unique(boundaries_clean$GEOID), unique(scaled_census_train$GEOID)))
@@ -10705,30 +10727,30 @@ common_geoids_r <- sort(intersect(unique(boundaries_clean$GEOID), unique(scaled_
 
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 
-
-
-
-```
-
-```{r}
-
-
+saveRDS(common_geoids_r, "common_geoids_r.rds")
 
 
 ```
 
 ```{r}
+#| echo: false
 
-
-
+common_geoids_r <- readRDS("common_geoids_r.rds")
 
 
 ```
 
+
+
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 map_statewide_r <- boundaries_clean |> 
@@ -10738,45 +10760,25 @@ map_statewide_r <- boundaries_clean |>
 
 ```
 
-```{r}
 
-
-
-
-```
 
 ```{r}
-
-
-
-
-
-```
-
-```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 nb_statewide_r <- poly2nb(map_statewide_r, queen = TRUE)
 
 
 ```
 
-```{r}
 
-
-
-
-```
-
-```{r}
-
-
-
-
-
-```
 
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -10786,20 +10788,26 @@ islands_r <- which(card(nb_statewide_r) == 0)
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
+saveRDS(islands_r , "islands_r.rds")
+
+```
+
+```{r}
+#| echo: false
+
+
+islands_r  <- readRDS("islands_r.rds")
 
 
 ```
 
 ```{r}
-
-
-
-
-
-```
-
-```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -10818,21 +10826,43 @@ if (length(islands_r) > 0) {
 ```
 
 ```{r}
+# | eval: false
+# | echo: false
 
-
-
-
-```
-
-```{r}
-
-
-
+saveRDS(map_statewide_r, "map_statewide_r.rds")
 
 
 ```
 
 ```{r}
+#| echo: false
+
+
+map_statewide_r <- readRDS("map_statewide_r.rds")
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS( nb_statewide_r, " nb_statewide_r.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+ nb_statewide_r <- readRDS(" nb_statewide_r.rds")
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -10842,21 +10872,27 @@ comp_r <- n.comp.nb(nb_statewide_r)
 ```
 
 ```{r}
+# | eval: false
+# | echo: false
 
-
-
-
-```
-
-```{r}
-
-
-
+saveRDS(comp_r , "comp_r.rds")
 
 
 ```
 
 ```{r}
+#| echo: false
+
+
+comp_r  <- readRDS("comp_r.rds")
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 W_bin_r <- nb2mat(nb_statewide_r, style = "B", zero.policy = TRUE)
@@ -10865,6 +10901,9 @@ W_bin_r <- nb2mat(nb_statewide_r, style = "B", zero.policy = TRUE)
 ```
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -10876,21 +10915,27 @@ colnames(W_bin_r) <- map_statewide_r$GEOID
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
+saveRDS(W_bin_r, "W_bin_r.rds")
+
+```
+
+```{r}
+#| echo: false
+
+
+W_bin_r <- readRDS("W_bin_r.rds")
 
 
 ```
 
 ```{r}
-
-
-
-
-
-```
-
-```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -10926,6 +10971,27 @@ map_mainland_r <- readRDS("map_mainland_r.rds")
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(nb_mainland_r , "nb_mainland_r.rds")
+
+```
+
+```{r}
+# | echo: false
+
+
+nb_mainland_r  <- readRDS("nb_mainland_r.rds")
+
+
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -10935,8 +11001,27 @@ map_duration <- map_mainland_r |>
 
 ```
 
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(map_duration, "map_duration.rds")
+
+```
 
 ```{r}
+#| echo: false
+
+
+map_duration <- readRDS("map_duration.rds")
+
+```
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 map_duration_lf <- map_duration |> 
@@ -10966,6 +11051,8 @@ map_duration_lf <- readRDS("map_duration_lf.rds")
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 
@@ -10975,6 +11062,8 @@ ma_duration_stcrs_lf <- st_crs(map_duration_lf)
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 
 ma_duration_stcrs_lf$input
@@ -10984,6 +11073,9 @@ ma_duration_stcrs_lf$input
 ```
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 max_val_dur <- max(abs(log(map_duration_lf$duration_mult)), na.rm = TRUE)
@@ -10992,8 +11084,30 @@ max_val_dur <- max(abs(log(map_duration_lf$duration_mult)), na.rm = TRUE)
 
 ```
 
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(max_val_dur, "max_val_dur.rds")
+
+
+```
 
 ```{r}
+#| echo: false
+
+
+max_val_dur  <- readRDS("max_val_dur.rds")
+
+
+```
+
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 pal_dur <- colorNumeric(
@@ -11007,6 +11121,9 @@ pal_dur <- colorNumeric(
 
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show Code"
+#| eval: false
 
 
 
@@ -11051,7 +11168,7 @@ accident_duration_map <- map_duration_lf |> leaflet(options = leafletOptions(min
                    "<br>City: ", City,
                    "<br>Road Type: ", road_category,
                    "<br>Road: ", Street,
-                   "<brt>Extreme Effect: ", duration_extreme_effect)
+                   "<br>Extreme Effect: ", duration_extreme_effect)
     ) |>   
         addLegend(
             pal = pal_dur,
@@ -11097,6 +11214,51 @@ accident_duration_map
 
 
 <br><br>
+
+
+Baseline Score
+
+First, there’s the baseline score. Every census tract starts at that baseline after we factor in its resident population, the month of year, and whether it’s a weekday or weekend. An analogy would be to think of the baseline as statewide average temperature as 70 degrees. The Spatial Rate Multiplier tells us whether a census tract runs hotter or colder for accidents than expected, while sharing common conditions with its immediate neighbors.
+
+Baseline = 1.0x:
+
+This census tract has an average accident rate. It has exactly as many crashes as expected for its population size. 
+
+Multiplier = 1.50x (or 1.5):
+
+This census tract has 50% more crashes than an average Massachusetts census tract with similar population and conditions.
+
+Multiplier = 2.0x (or 2.0): This census tract has double the baseline crash rate.
+
+Multiplier = 0.70x (or 0.7): This census tract has 30% fewer crashes than expected (a lower risk area.
+
+You’ll find the Multiplier Score when you hove over any census tract.
+
+Spatial
+
+We call it spatial because traffic doesn’t stop at invisible borders. This model smooths out the noisy one-off spikes by looking at a census tract and its surrounding neighbors together, giving us a true underlying risk map instead of random flukes.
+
+<br>
+
+<br> Log Spatial RR
+
+On our map you’ll find a legend scale for Log Spatial RR. This is the shade of  a census tract based on its log spatial RR. We use the Log Rate Ratio to make colors look fair on a map.
+
+0.0 is the neutral center: It means a census tract is right at the statewide average (Multiplier = 1.0).
+
+Positive numbers (+): Represent areas with above-average risk (warm colors / Red) Negative numbers (-): Represent areas with below-average risk (cool colors / Blue).
+
+<br>
+
+How to read the values:
+
+1.0(0.0 on the log scale): Exactly at statewide expected levels). 
+
+1.0(Red): Higher-risk accident hotspots (e.g., 1.4x = 40% higher risk).
+
+1.0(Blue): Lower-risk areas (e.g., 0.7 = 30% lower risk).
+
+
 
 
 <br><br>
@@ -12450,7 +12612,7 @@ The ICAR prior will be used within our larger negative binomial model.
 
 <br><br>
 
-Data will be prepared for the CAR model.
+Data will be prepared for the ICAR model.
 
 <br>
 
@@ -14014,6 +14176,165 @@ map_leaflet_icar <- readRDS("map_leaflet_icar.rds")
 
 ```
 
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_count_high <- census_tract_df |> 
+    filter(GEOID %in% c("25025100800", "25009210401","25009210500", "25021403100", "25025160501","25027736200", "25017339802", "25017317101", "25017320106","25009254403", "25025040600", 
+                                                "25017358500", "25009260100", "25017339200", "25025030100", "25017331102", "25021456301",  "25025080300", "25021419200", "25021419100", "25021416101", "25021417100", 
+                                                "25017368101", "25025091100", "25017317103",  "25017334200", "25025010103", "25025100700", "25009254402", "25025060604", "25025030400", "25025090901", "25017333602", 
+                                                "25017333100", "25025070201", "25025981300", "25025070104", "25025981100", "25027700100","25025981800"))
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+
+extreme_tract_count_high <- extreme_tract_count_high |> 
+    select(ID, Street, City, road_category, Junction, Month, day_of_week, day_type, accident_duration, LATITUDE, LONGITUDE, GEOID)
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_count_high$accident_extreme_effect = "higher"
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(extreme_tract_count_high, "extreme_tract_count_high.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+extreme_tract_count_high <- readRDS("extreme_tract_count_high.rds")
+
+
+
+```
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_count_low <- census_tract_df |> 
+    filter(GEOID %in% c("25015821400","25003935200","25005652800","25005640202","25005652300", "25017341901", "25027748100", "25027752102", "25009206300", "25021417501",  "25013802500", 
+                                                "25005654100", "25009206400", "25009204101", "25005651700", "25021410100", "25009203100", "25021442104", "25009250300", "25009206100", "25005650102", 
+                                                "25015821000", "25027732302", "25003932300", "25015821904", "25027741101", "25027744103", "2009218100", "25021417802", "25023506102", "25017341700", "25005652500", 
+                                                "25015820500","25005650300", "25005644101", "25017354100", "25013813404", "25013812800", "25005631600", "25013813500") )
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_count_low <- extreme_tract_count_low |> 
+    select(ID, Street, City, road_category, Junction, Month, day_of_week, day_type, accident_duration, LATITUDE, LONGITUDE, GEOID)
+
+
+```
+
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+extreme_tract_count_low$accident_extreme_effect = "lower"
+
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+saveRDS(extreme_tract_count_low, "extreme_tract_count_low.rds")
+
+
+
+```
+
+
+```{r}
+#| echo: false
+
+
+extreme_tract_count_low <- readRDS("extreme_tract_count_low.rds")
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+extreme_tract_count_combined <- rbind(extreme_tract_count_high, extreme_tract_count_low)
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+
+extreme_tract_count_combined <- extreme_tract_count_combined |> 
+    mutate(ID = as.factor(ID), GEOID = as.factor(GEOID), City = as.factor(City), Street = as.factor(Street), road_category = as.factor(road_category), accident_extreme_effect = as.factor(accident_extreme_effect))
+
+
+```
+
+```{r}
+#| eval: false
+#| echo: false
+
+
+saveRDS(extreme_tract_count_combined , "extreme_tract_count_combined.rds")
+
+
+```
+
+```{r}
+#| echo: false
+
+
+
+extreme_tract_count_combined  <- readRDS("extreme_tract_count_combined.rds")
+
+
+```
+
+
+
 ```{r}
 #| code-fold: true
 #| code-summary: "Show Code"
@@ -14111,7 +14432,7 @@ labels_car <- sprintf(
 
 
 
-extreme_tract_high_count_plt <- map_icar_sf |> leaflet(options = leafletOptions(minZoom = 9.4, maxZoom = 18)) |> 
+extreme_tract_count_plt <- map_icar_sf |> leaflet(options = leafletOptions(minZoom = 9.4, maxZoom = 18)) |> 
   addProviderTiles(providers$Esri.WorldStreetMap) |> 
   setView(lng = -071.9402820, lat = 42.3116934, zoom = 10) |> 
   addPolygons(
@@ -14134,15 +14455,14 @@ extreme_tract_high_count_plt <- map_icar_sf |> leaflet(options = leafletOptions(
     ) 
 )|> 
  addMarkers(
-    data = subset(census_tract_df, GEOID %in% c("25025100800", "25009210401","25009210500", "25021403100", "25025160501","25027736200", "25017339802", "25017317101", "25017320106","25009254403", "25025040600", 
-                                                "25017358500", "25009260100", "25017339200", "25025030100", "25017331102", "25021456301",  "25025080300", "25021419200", "25021419100", "25021416101", "25021417100", 
-                                                "25017368101", "25025091100", "25017317103",  "25017334200", "25025010103", "25025100700", "25009254402", "25025060604", "25025030400", "25025090901", "25017333602", 
-                                                "25017333100", "25025070201", "25025981300", "25025070104", "25025981100", "25027700100","25025981800")),
+    data = extreme_tract_count_combined,
     lng = ~LONGITUDE,
     lat = ~LATITUDE,
     popup = ~paste("Accident ID: ", ID,
                    "<br>City: ", City,
-                   "<br>Road Type: ", road_category)
+                   "<br>Road Type: ", road_category,
+                   "<br>Road: ", Street,
+                   "<br>Accident Extreme Effect: ", accident_extreme_effect)
   ) |> 
     addLegend(
         pal = pal_car,
@@ -14164,7 +14484,7 @@ extreme_tract_high_count_plt <- map_icar_sf |> leaflet(options = leafletOptions(
 #| eval: false
 
 
-saveRDS(extreme_tract_high_count_plt, "extreme_tract_high_count_plt.rds")
+saveRDS(extreme_tract_count_plt, "extreme_tract_count_plt.rds")
 
 
 
@@ -14174,7 +14494,7 @@ saveRDS(extreme_tract_high_count_plt, "extreme_tract_high_count_plt.rds")
 #| echo: false
 
 
-extreme_tract_high_count_plt <- readRDS("extreme_tract_high_count_plt.rds")
+extreme_tractcount_plt <- readRDS("extreme_tract_count_plt.rds")
 
 ```
 
@@ -14192,7 +14512,9 @@ First, there’s the baseline score. Every census tract starts at that baseline 
 
 Baseline = 1.0x:
 
-This census tract has an average accident rate. It has exactly as many crashes as expected for its population size. Multiplier = 1.50x (or 1.5):
+This census tract has an average accident rate. It has exactly as many crashes as expected for its population size. 
+
+Multiplier = 1.50x (or 1.5):
 
 This census tract has 50% more crashes than an average Massachusetts census tract with similar population and conditions.
 
@@ -14210,7 +14532,7 @@ We call it spatial because traffic doesn’t stop at invisible borders. This mod
 
 <br> Log Spatial RR
 
-On our map you’ll find a legend scale for Log Spatial RR. This is the shades a census tract baseed on its log spatial RR. We use the Log Rate Ratio to make colors look fair on a map.
+On our map you’ll find a legend scale for Log Spatial RR. This is the shade of  a census tract based on its log spatial RR. We use the Log Rate Ratio to make colors look fair on a map.
 
 0.0 is the neutral center: It means a census tract is right at the statewide average (Multiplier = 1.0).
 
@@ -14220,11 +14542,15 @@ Positive numbers (+): Represent areas with above-average risk (warm colors / Red
 
 How to read the values:
 
-1.0(0.0 on the log scale): Exactly at statewide expected levels. \> 1.0(Red): Higher-risk accident hotspots (e.g., 1.4x = 40% higher risk. \< 1.0(Blue): Lower-risk areas (e.g., 0.7 = 30% lower risk).
+1.0(0.0 on the log scale): Exactly at statewide expected levels). 
+
+1.0(Red): Higher-risk accident hotspots (e.g., 1.4x = 40% higher risk).
+
+1.0(Blue): Lower-risk areas (e.g., 0.7 = 30% lower risk).
 
 <br><br>
 
-We’ve also added the individual accidents from our “Top 40 Highest & Lowest Risk Census Tracts" plot as markers on our maps. This helps with interpreting our maps in two ways; it helps us focus on where the most extreme census tracts are located and adding the markers help locate what roads, interstates, highways, etc. the accidents occurred within a specific census tract.
+We’ve also added the individual accidents from our “Top 40 Highest & Lowest Risk Census Tracts" plot as markers on our map. This helps with interpreting our maps in two ways; it helps us focus on where the most extreme census tracts are located and adding the markers help locate what roads, interstates, highways, etc. the accidents occurred within a specific census tract.
 
 <br><br>
 
@@ -14236,7 +14562,7 @@ We’ve also added the individual accidents from our “Top 40 Highest & Lowest 
 
 
 
-extreme_tract_high_count_plt
+extreme_tract_count_plt
 
 
 ```
@@ -14245,97 +14571,7 @@ extreme_tract_high_count_plt
 
 <br><br>
 
-```{r}
-#| code-fold: true
-#| code-summary: "Show Code"
-#| eval: false
 
-
-
-
-
-extreme_tract_low_count_plt <- map_icar_sf|> leaflet(options = leafletOptions(minZoom = 9.4, maxZoom = 18)) |> 
-  addProviderTiles(providers$Esri.WorldStreetMap) |> 
-  setView(lng = -071.9402820, lat = 42.3116934, zoom = 10) |> 
-  addPolygons(
- fillColor=~pal_car(log(spatial_RR)),
- weight= 0.5,
- opacity= 1,
- color= "white",
- dashArray = "1",
- fillOpacity = 0.7,
- highlightOptions = highlightOptions(
-    weight = 2,
-    color = "#444",
-    fillOpacity = 0.9,
-    bringToFront = TRUE),
-    label = labels_car,
-    labelOptions = labelOptions(
-        style = list("font-weight" = "normal", padding = "3px 8px"),
-        textsize = "13px",
-        direction = "auto"
-    ) 
-)|> 
- addMarkers(
-    data = subset(census_tract_df, GEOID %in% c("25015821400","25003935200","25005652800","25005640202","25005652300", "25017341901", "25027748100", "25027752102", "25009206300", "25021417501",  "25013802500", 
-                                                "25005654100", "25009206400", "25009204101", "25005651700", "25021410100", "25009203100", "25021442104", "25009250300", "25009206100", "25005650102", 
-                                                "25015821000", "25027732302", "25003932300", "25015821904", "25027741101", "25027744103", "2009218100", "25021417802", "25023506102", "25017341700", "25005652500", 
-                                                "25015820500","25005650300", "25005644101", "25017354100", "25013813404", "25013812800", "25005631600", "25013813500")),
-    lng = ~LONGITUDE,
-    lat = ~LATITUDE,
-    popup = ~paste("Accident ID: ", ID,
-                   "<br>City: ", City,
-                   "<br>Road Type: ", road_category)
-  ) |> 
-    addLegend(
-        pal = pal_car,
-        values = c(-max_val, max_val),
-        opacity = 0.7,
-        title = "Log Spatial RR<br/>(0 = Statewide Avg)",
-        position = "bottomright"
-    )
-
-
-
-```
-
-
-
-```{r}
-#| echo: false
-#| include: false
-#| eval: false
-
-saveRDS(extreme_tract_low_count_plt, "extreme_tract_low_count_plt.rds")
-
-
-
-```
-
-```{r}
-#| echo: false
-
-
-
-extreme_tract_low_count_plt <- readRDS("extreme_tract_low_count_plt.rds")
-
-```
-
-<br><br>
-
-```{r}
-#| echo: false
-#| fig-cap: Extreme Census Tracts (Lower Accident Count)
-#| fig-height: 16
-#| fig-width: 16
-
-
-extreme_tract_low_count_plt
-
-
-```
-
-<br><br> <br><br>
 
 ### Test Predictions/Model Metrics
 
