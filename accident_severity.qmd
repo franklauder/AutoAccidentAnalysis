@@ -11216,37 +11216,39 @@ accident_duration_map
 <br><br>
 
 
+Interpreting the map:
+
+
 Baseline Score
 
-First, there’s the baseline score. Every census tract starts at that baseline after we factor in its resident population, the month of year, and whether it’s a weekday or weekend. An analogy would be to think of the baseline as statewide average temperature as 70 degrees. The Spatial Rate Multiplier tells us whether a census tract runs hotter or colder for accidents than expected, while sharing common conditions with its immediate neighbors.
+Every census tract starts at that baseline after we factor in the month, road category, hour of day, and whether it’s a weekday or weekend. Think of the baseline as a statewide average. The Spatial Rate Multiplier tells us whether a census tract has higher or lower accidents durations than expected, while sharing common conditions with its immediate neighbors.
 
-Baseline = 1.0x:
+Baseline = 1.0:
 
-This census tract has an average accident rate. It has exactly as many crashes as expected for its population size. 
+This census tract has an average accident duration rate. It has the exact accident duration as expected. 
 
-Multiplier = 1.50x (or 1.5):
+Multiplier = 1.50:
 
-This census tract has 50% more crashes than an average Massachusetts census tract with similar population and conditions.
+This census tract has 50% longer accident durations than an average Massachusetts census tract with similar conditions.
 
-Multiplier = 2.0x (or 2.0): This census tract has double the baseline crash rate.
+Multiplier = 2.0: This census tract has double the baseline accident duration rate.
 
-Multiplier = 0.70x (or 0.7): This census tract has 30% fewer crashes than expected (a lower risk area.
+Multiplier = 0.70: This census tract has 30% shorter accident durations than expected.
 
-You’ll find the Multiplier Score when you hove over any census tract.
+You’ll find the Multiplier Score when you hover over any census tract.
 
-Spatial
 
-We call it spatial because traffic doesn’t stop at invisible borders. This model smooths out the noisy one-off spikes by looking at a census tract and its surrounding neighbors together, giving us a true underlying risk map instead of random flukes.
+<br> 
 
-<br>
+Log Multiplier
 
-<br> Log Spatial RR
-
-On our map you’ll find a legend scale for Log Spatial RR. This is the shade of  a census tract based on its log spatial RR. We use the Log Rate Ratio to make colors look fair on a map.
+On our map you’ll find a legend scale for Log Duration Multiplier. This is the shade of a census tract based on its log duration multiplier. We use the Log Rate Ratio to make colors look fair on a map.
 
 0.0 is the neutral center: It means a census tract is right at the statewide average (Multiplier = 1.0).
 
-Positive numbers (+): Represent areas with above-average risk (warm colors / Red) Negative numbers (-): Represent areas with below-average risk (cool colors / Blue).
+Positive numbers (+): Represent areas with above-average accident durations (warm colors / Red) 
+
+Negative numbers (-): Represent areas with below-average accident durations (cool colors / Blue).
 
 <br>
 
@@ -11254,9 +11256,10 @@ How to read the values:
 
 1.0(0.0 on the log scale): Exactly at statewide expected levels). 
 
-1.0(Red): Higher-risk accident hotspots (e.g., 1.4x = 40% higher risk).
+Greter than 1.0(Red): Longer accident duration areas (e.g., 1.4 = 40% longer durations).
 
-1.0(Blue): Lower-risk areas (e.g., 0.7 = 30% lower risk).
+Less than 1.0(Blue): Shorter accident duration areas (e.g., 0.7 = 30% shorter durations).
+
 
 
 
@@ -14508,21 +14511,21 @@ To help with the interpretation of our maps we’ll review the terms used and ho
 
 Baseline Score
 
-First, there’s the baseline score. Every census tract starts at that baseline after we factor in its resident population, the month of year, and whether it’s a weekday or weekend. An analogy would be to think of the baseline as statewide average temperature as 70 degrees. The Spatial Rate Multiplier tells us whether a census tract runs hotter or colder for accidents than expected, while sharing common conditions with its immediate neighbors.
+Every census tract starts at that baseline after we factor in its population, the month, and whether it’s a weekday or weekend. Think of the baseline as statewide average. The Spatial Rate Multiplier tells us whether a census tract has higher or lower accidents than expected, while sharing common conditions with its immediate neighbors.
 
-Baseline = 1.0x:
+Baseline = 1.0:
 
 This census tract has an average accident rate. It has exactly as many crashes as expected for its population size. 
 
-Multiplier = 1.50x (or 1.5):
+Multiplier = 1.50:
 
 This census tract has 50% more crashes than an average Massachusetts census tract with similar population and conditions.
 
-Multiplier = 2.0x (or 2.0): This census tract has double the baseline crash rate.
+Multiplier = 2.0: This census tract has double the baseline crash rate.
 
-Multiplier = 0.70x (or 0.7): This census tract has 30% fewer crashes than expected (a lower risk area.
+Multiplier = 0.70: This census tract has 30% fewer crashes than expected (a lower risk area.
 
-You’ll find the Multiplier Score when you hove over any census tract.
+You’ll find the Multiplier Score when you hover over any census tract.
 
 Spatial
 
@@ -14530,9 +14533,11 @@ We call it spatial because traffic doesn’t stop at invisible borders. This mod
 
 <br>
 
-<br> Log Spatial RR
+<br> 
 
-On our map you’ll find a legend scale for Log Spatial RR. This is the shade of  a census tract based on its log spatial RR. We use the Log Rate Ratio to make colors look fair on a map.
+Log Spatial RR
+
+On our map you’ll find a legend scale for Log Spatial Accident RR. This is the shade of a census tract based on its log spatial RR. We use the Log Rate Ratio to make colors look fair on a map. Without using the log Rate Ratio, extreme high-risk areas would distort the map and wash out all the moderate differences. 
 
 0.0 is the neutral center: It means a census tract is right at the statewide average (Multiplier = 1.0).
 
@@ -14544,13 +14549,14 @@ How to read the values:
 
 1.0(0.0 on the log scale): Exactly at statewide expected levels). 
 
-1.0(Red): Higher-risk accident hotspots (e.g., 1.4x = 40% higher risk).
+Greater than 1.0(Red): Higher-risk accident areas (e.g., 1.4 = 40% higher risk).
 
-1.0(Blue): Lower-risk areas (e.g., 0.7 = 30% lower risk).
+Less than 1.0(Blue): Lower-risk areas (e.g., 0.7 = 30% lower risk).
 
 <br><br>
 
-We’ve also added the individual accidents from our “Top 40 Highest & Lowest Risk Census Tracts" plot as markers on our map. This helps with interpreting our maps in two ways; it helps us focus on where the most extreme census tracts are located and adding the markers help locate what roads, interstates, highways, etc. the accidents occurred within a specific census tract.
+We’ve also added the individual accidents from our “Top 40 Highest & Lowest Significant Risk Census Tracts" plot as markers on our map. This helps with interpreting our maps in two ways; it helps us focus on where the most extreme census tracts are located and adding the markers help locate which roads, interstates, highways, etc. the accidents occurred within a specific census tract.
+
 
 <br><br>
 
